@@ -1255,7 +1255,7 @@ create_union <- function(type1, type2) {
 
 #' @rdname union-operator
 #' @export
-`|.sicher_union` <- function(type1, type2) create_union(type1, type2)
+`|.sicher_union` <- `|.sicher_type`
 
 #' Intersection Type Operator
 #'
