@@ -1,5 +1,10 @@
 # sicher 0.3.0
 
+## Declaring before assigning
+
+-   `%:%` now works on its own: `x %:% Integer` declares `x`, and every later `x <- value` is checked, without `%<-%`. Reading `x` before it has a value is an error. If `x` already has a value (a function argument, for example), the value is checked and kept. `Readonly()` variables declared this way accept one assignment. Before, a lone `x %:% Integer` had no effect. `x %:% Integer %<-% 5L` works as before.
+-   `x %:% Integer | String` and `x %:% Integer & Positive` now give an error that says to put the type in parentheses.
+
 ## Field aliases and output
 
 -   New `Alias(type, alias)`: gives a list field or data frame column an external name (a JSON key, a CSV header, an environment variable). Values are read from the alias, or from the R name when the alias is absent, and stored under the R name. Error messages point at the alias, since that is the key that appears in the data.

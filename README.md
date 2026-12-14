@@ -68,6 +68,17 @@ age <- "thirty"   # Error: Type error
 #> Received: thirty
 ```
 
+You can also declare the type first and assign with a regular `<-`:
+
+``` r
+count %:% Integer
+
+count <- 42L
+count <- "many"   # Error: Type error
+#> Error: Type error in 'count': Expected integer, got string
+#> Received: many
+```
+
 ## ✨ Core Features
 
 ### 🧩 Built-in Types
@@ -117,10 +128,52 @@ model %:% InstanceOf("lm") %<-% lm(mpg ~ wt, data = mtcars)
 
 ### ⚙️ Operators
 
-| Operator | Purpose                         |
-|----------|---------------------------------|
-| `%:%`    | Annotate a variable with a type |
-| `%<-%`   | Assign a value (type-checked)   |
+| Operator | Purpose                                             |
+|----------|-----------------------------------------------------|
+| `%:%`    | Declare the type of a variable                      |
+| `%<-%`   | Assign a value in the same statement (type-checked) |
+
+`%:%` works on its own, so a variable can be declared before its value
+is known. Reading it before it has a value is an error:
+
+``` r
+total %:% Numeric
+total             # Error: no value yet
+#> Error: Variable 'total' is declared (numeric) but has no value yet. Assign one first, e.g. total <- value.
+
+total <- 10
+total
+#> [1] 10
+```
+
+If the variable already has a value, that value is checked and kept:
+
+``` r
+city <- "Berlin"
+city %:% String
+
+city <- 1   # Error: Type error
+#> Error: Type error in 'city': Expected string, got double
+#> Received: 1
+```
+
+This is also a short way to check a function argument:
+
+``` r
+double_it <- function(n) {
+  n %:% Numeric
+  n * 2
+}
+
+double_it(4)
+#> [1] 8
+double_it("4")   # Error: Type error
+#> Error: Type error in 'n': Expected numeric, got string
+#> Received: 4
+```
+
+Integers need the `L` suffix in R: `42` is a double, `42L` is an
+integer. Use `Numeric` to accept both.
 
 ### 🔧 Type Modifiers
 

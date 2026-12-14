@@ -131,7 +131,6 @@ testthat::test_that("%:% and %<-% assign with checking and context errors", {
   testthat::expect_error(y %<-% 1, "Use `%<-%` with `%:%`")
 
   # typed annotation print
-  foo <- NULL
   ann <- foo %:% Numeric
   testthat::expect_output(print(ann), "<typed: foo %:% numeric")
 })

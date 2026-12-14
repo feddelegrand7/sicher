@@ -131,10 +131,14 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#sicher-0.3.0" id="toc-sicher-0.3.0" class="nav-link active" data-scroll-target="#sicher-0.3.0">sicher 0.3.0</a>
   <ul class="collapse">
+  <li><a href="#declaring-before-assigning" id="toc-declaring-before-assigning" class="nav-link" data-scroll-target="#declaring-before-assigning">Declaring before assigning</a></li>
   <li><a href="#field-aliases-and-output" id="toc-field-aliases-and-output" class="nav-link" data-scroll-target="#field-aliases-and-output">Field aliases and output</a></li>
   <li><a href="#describing-types" id="toc-describing-types" class="nav-link" data-scroll-target="#describing-types">Describing types</a></li>
   <li><a href="#settings-from-environment-variables" id="toc-settings-from-environment-variables" class="nav-link" data-scroll-target="#settings-from-environment-variables">Settings from environment variables</a></li>
+  <li><a href="#matching-rules-and-transforms" id="toc-matching-rules-and-transforms" class="nav-link" data-scroll-target="#matching-rules-and-transforms">Matching, rules and transforms</a></li>
+  <li><a href="#error-messages-and-reports" id="toc-error-messages-and-reports" class="nav-link" data-scroll-target="#error-messages-and-reports">Error messages and reports</a></li>
   <li><a href="#other-changes" id="toc-other-changes" class="nav-link" data-scroll-target="#other-changes">Other changes</a></li>
+  <li><a href="#bug-fixes" id="toc-bug-fixes" class="nav-link" data-scroll-target="#bug-fixes">Bug fixes</a></li>
   </ul></li>
   <li><a href="#sicher-0.2.0" id="toc-sicher-0.2.0" class="nav-link" data-scroll-target="#sicher-0.2.0">sicher 0.2.0</a>
   <ul class="collapse">
@@ -159,6 +163,13 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="sicher-0.3.0" class="level1">
 <h1>sicher 0.3.0</h1>
+<section id="declaring-before-assigning" class="level2">
+<h2 class="anchored" data-anchor-id="declaring-before-assigning">Declaring before assigning</h2>
+<ul>
+<li><code>%:%</code> now works on its own: <code>x %:% Integer</code> declares <code>x</code>, and every later <code>x &lt;- value</code> is checked, without <code>%&lt;-%</code>. Reading <code>x</code> before it has a value is an error. If <code>x</code> already has a value (a function argument, for example), the value is checked and kept. <code>Readonly()</code> variables declared this way accept one assignment. Before, a lone <code>x %:% Integer</code> had no effect. <code>x %:% Integer %&lt;-% 5L</code> works as before.</li>
+<li><code>x %:% Integer | String</code> and <code>x %:% Integer &amp; Positive</code> now give an error that says to put the type in parentheses.</li>
+</ul>
+</section>
 <section id="field-aliases-and-output" class="level2">
 <h2 class="anchored" data-anchor-id="field-aliases-and-output">Field aliases and output</h2>
 <ul>
@@ -182,10 +193,37 @@ ul.task-list li input[type="checkbox"] {
 <li>New <code>parse_env(type, prefix = "", env = Sys.getenv(), case_sensitive = FALSE)</code>: reads one environment variable per field of a list type (<code>prefix</code> + field name in upper case, or the field’s <code>Alias()</code>), converts the text to the field’s type (numbers, lenient logicals such as <code>yes</code>/<code>no</code>/<code>on</code>/<code>off</code>, dates, JSON arrays and objects) and checks it. Unset or empty variables fall back to <code>Default()</code> values, and every problem is reported at once with the name of the variable, so a misconfigured app fails at startup with a clear message.</li>
 </ul>
 </section>
+<section id="matching-rules-and-transforms" class="level2">
+<h2 class="anchored" data-anchor-id="matching-rules-and-transforms">Matching, rules and transforms</h2>
+<ul>
+<li>New <code>match_type(type, ..., .default = NULL)</code>: builds a function that checks a value and calls the handler for its case, which is a <code>DiscriminatedUnion()</code> tag, an <code>Enum()</code> or <code>Literal()</code> value, a <code>Factor(levels = ...)</code> level or a member of a union. Missing handlers (without <code>.default</code>) and handlers for cases the type does not have are errors when the matcher is created.</li>
+<li>New <code>Check(type, fn)</code>: rules that report any number of problems, each at the field it is about, through <code>ctx$issue(message, path)</code>. Suited to rules across fields such as “end must be after start”.</li>
+<li>New <code>Transform(type, fn, output = NULL)</code>: checks a value, then converts it. New <code>Pipe(...)</code>: chains types, passing each parsed value to the next.</li>
+<li>New <code>HasMethods(...)</code>: accepts any object with methods for the given generics (S3, S4, or R6 fields), e.g.&nbsp;<code>HasMethods("predict")</code> for any model.</li>
+</ul>
+</section>
+<section id="error-messages-and-reports" class="level2">
+<h2 class="anchored" data-anchor-id="error-messages-and-reports">Error messages and reports</h2>
+<ul>
+<li>Misspelled field names, data frame columns, <code>Enum()</code> and <code>Literal()</code> values and <code>DiscriminatedUnion()</code> tags now come with a suggestion, e.g.&nbsp;<code>Unexpected field (valid fields: name, age). Did you mean 'name'?</code>.</li>
+<li>New <code>field_errors(x)</code>: the messages of a failed <code>safe_parse()</code> (or a caught type error) grouped by field, for showing errors next to form inputs.</li>
+<li>New <code>problem_json(x, status = 400L, ...)</code>: an RFC 9457 “problem details” body for HTTP error responses, with a JSON Pointer to each bad value.</li>
+</ul>
+</section>
 <section id="other-changes" class="level2">
 <h2 class="anchored" data-anchor-id="other-changes">Other changes</h2>
 <ul>
 <li>Fields wrapped in <code>Coerce()</code> are now treated like the type they wrap when deciding whether a field is optional, so <code>Coerce(Default(Integer, 1L))</code> and <code>Coerce(Optional(Integer))</code> fields may be left out of a list.</li>
+<li>Issues for vectors and data frame columns now give the positions of the failing elements, for example <code>Type error in 'age': expected positive, but values [-2, -5] are not &gt; 0 (at rows 2, 3)</code>. This applies to <code>Positive</code>, <code>NonNegative</code>, <code>Whole</code>, <code>Between()</code>, <code>NonNA()</code>, <code>Matches()</code> and <code>Unique()</code>. The issues data frame returned by <code>safe_parse()</code> gains an <code>index</code> list column with these positions.</li>
+<li>Unions no longer repeat a member: <code>Integer | Numeric | Integer</code> is <code>integer | numeric</code>.</li>
+</ul>
+</section>
+<section id="bug-fixes" class="level2">
+<h2 class="anchored" data-anchor-id="bug-fixes">Bug fixes</h2>
+<ul>
+<li><p><code>typed_function()</code> now checks the default values of annotated parameters when the typed function is created, so <code>typed_function(function(n = "a") n, params = list(n = Integer))</code> is an error instead of returning <code>"a"</code> when <code>n</code> is omitted. Only constant defaults (such as <code>1L</code>, <code>"a"</code>, <code>c(1, 2)</code> or <code>NULL</code>) are checked; defaults computed from other arguments, like <code>n = length(x)</code>, are not evaluated. A <code>NULL</code> default now needs an <code>Optional()</code> or <code>Nullable()</code> type. The check follows <code>sicher.mode</code>.</p></li>
+<li><p><code>options(sicher.mode = "off")</code> now also turns off the checks of <code>typed_function()</code> and of typed variables that were declared before the option was set. Before, only new <code>%&lt;-%</code> declarations were affected. In <code>"off"</code> mode a typed function calls the original function directly, so arguments are evaluated lazily as usual.</p></li>
+<li><p>Arithmetic, comparisons and math functions on branded values now return plain values without the brand (before, <code>brand(1L, UserId) + 1L</code> kept the <code>UserId</code> class although the result was never checked). Combining two values with different brands, such as <code>user_id + order_id</code>, is now an error. Branded values get the extra class <code>"sicher_branded"</code>, placed after their brands. On R versions before 4.3.0, combining a branded value with an unbranded value of a class that has its own arithmetic (such as <code>Date</code>) gives an “Incompatible methods” warning.</p></li>
 </ul>
 </section>
 </section>

@@ -24,6 +24,54 @@ func %:% Function %<-% function(x) x + 1
 df %:% DataFrame %<-% data.frame(a = 1:3, b = letters[1:3])
 ```
 
+### Declaring Before Assigning
+
+`%:%` also works on its own: declare the type first, then assign with a regular `<-`.
+
+```{r}
+#| error: true
+count %:% Integer
+
+count <- 42L
+count <- "many" # This fails
+```
+
+Reading a variable before it has a value is an error, so a forgotten assignment does not go unnoticed:
+
+```{r}
+#| error: true
+total %:% Numeric
+total # This fails
+
+total <- 10
+total
+```
+
+If the variable already has a value, the value is checked and kept. This also works for function arguments:
+
+```{r}
+#| error: true
+double_it <- function(n) {
+  n %:% Numeric
+  n * 2
+}
+
+double_it(4)
+double_it("4") # This fails
+```
+
+A `Readonly()` variable accepts one assignment:
+
+```{r}
+#| error: true
+max_users %:% Readonly(Numeric)
+
+max_users <- 100
+max_users <- 200 # This fails
+```
+
+Two places need a value right away, with `%<-%`: variables at the top level of a package, and variables in a workspace you save with `save.image()`, because both read every variable.
+
 ### Type Modifiers
 
 #### Scalar Types

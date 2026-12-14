@@ -9,17 +9,53 @@ name \%:\% type
 \arguments{
 \item{name}{Variable name (unevaluated).}
 
-\item{type}{Type specification (e.g., Integer, String, Double).}
+\item{type}{Type specification (e.g., Integer, String, Double). Put unions
+and intersections in parentheses: \code{x \%:\% (Integer | String)}.}
 }
 \value{
-A typed annotation object.
+A typed annotation object, invisibly.
 }
 \description{
-Creates a typed variable annotation used together with `\%<-\%`.
+Declares the type of a variable. Follow it with \code{\%<-\%} to assign a
+value in the same statement, or use it on its own and assign the value later
+with a regular \code{<-}.
+}
+\details{
+On its own, \code{x \%:\% Type} turns \code{x} into a typed variable in the
+current environment:
+\itemize{
+  \item Every later \code{x <- value} in that environment is checked.
+  \item Reading \code{x} before it has a value is an error. This includes
+    functions that read every variable at once, such as \code{mget()} or
+    \code{save.image()}. For the same reason, variables at the top level of
+    a package need a value: use \code{\%<-\%} there.
+  \item If \code{x} already has a value, the value is checked and kept. A
+    value of the wrong type is an error and leaves \code{x} unchanged.
+  \item A \code{\link{Readonly}()} variable accepts one assignment. If it
+    was declared on an existing regular variable, that value is final.
+    Declaring a readonly variable again allows one new assignment, so
+    scripts can be run twice.
+}
+
+With \code{options(sicher.mode = "off")} nothing is declared.
 }
 \examples{
+# Declare and assign in one statement
 x \%:\% Integer \%<-\% 5L
 name \%:\% String \%<-\% "Alice"
 id \%:\% (Integer | String) \%<-\% 42L
 
+# Declare first, assign later
+total \%:\% Numeric
+total <- 10
+try(total <- "ten")  # Error: Type error
+
+# Check a variable that already has a value
+city <- "Berlin"
+city \%:\% String
+try(city <- 1)       # Error: Type error
+
+}
+\seealso{
+\code{\link{type_of}()} and \code{\link{untype}()}
 }

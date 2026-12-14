@@ -527,19 +527,34 @@ Both take a `safe_parse()` result or a caught `sicher_type_error`. `field_errors
 
 ### `type_of(x)` and `untype(x)`
 
-`type_of()` returns the declared type of a typed variable (or `NULL`); `untype()` turns a typed variable back into a regular one.
+`type_of()` returns the declared type of a typed variable (or `NULL`); `untype()` turns a typed variable back into a regular one, or removes it if it was declared without a value.
 
 ## Operators
 
 ### `%:%`
 
-Type annotation operator.
+Type annotation operator. Declares the type of a variable: follow it with `%<-%` to assign a value in the same statement, or assign later with `<-`.
 
 **Usage:**
 
 ``` r
 variable %:% Type
 ```
+
+**Example:**
+
+```{r}
+#| error: true
+total %:% Numeric
+
+total <- 10
+total <- "ten"
+```
+
+-   Reading the variable before it has a value is an error.
+-   If the variable already has a value, the value is checked and kept.
+-   `Readonly()` variables accept one assignment.
+-   Unions need parentheses: `id %:% (Integer | String)`.
 
 ### `%<-%`
 

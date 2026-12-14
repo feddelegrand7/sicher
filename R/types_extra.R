@@ -53,6 +53,12 @@ require_object_type <- function(type, fn_name) {
 }
 
 create_intersection <- function(type1, type2) {
+  if (inherits(type1, "sicher_typed_annotation")) {
+    stop(glue::glue(
+      "Put intersection types in parentheses: ",
+      "{type1$var_name} %:% (Type1 & Type2)"
+    ), call. = FALSE)
+  }
   if (!is_sicher_type_like(type1) || !is_sicher_type_like(type2)) {
     stop(
       "Both sides of `&` must be sicher types (e.g. Numeric & Between(0, 1))",

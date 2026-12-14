@@ -7,7 +7,7 @@
 typed_annotation \%<-\% value
 }
 \arguments{
-\item{typed_annotation}{Result of `\%:\%`.}
+\item{typed_annotation}{A typed annotation, \code{name \%:\% type}.}
 
 \item{value}{Value to assign.}
 }
@@ -15,7 +15,8 @@ typed_annotation \%<-\% value
 Invisibly returns the assigned value.
 }
 \description{
-Completes the typed assignment started with `\%:\%`.
+Completes the typed assignment started with \code{\%:\%}. To declare a
+variable without a value, use \code{\link{\%:\%}} on its own.
 }
 \examples{
 x \%:\% Integer \%<-\% 5L

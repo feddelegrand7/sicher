@@ -10,12 +10,13 @@ untype(x)
 \item{x}{A variable name (unquoted).}
 }
 \value{
-The variable's value, invisibly.
+The variable's value, invisibly (\code{NULL} if it has none).
 }
 \description{
 Turns a typed variable back into a regular variable holding the same
 value. Later assignments are no longer checked. Does nothing for
-variables that are not typed.
+variables that are not typed. A variable that was declared without a value
+is removed.
 }
 \examples{
 count \%:\% Integer \%<-\% 1L

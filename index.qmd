@@ -48,6 +48,17 @@ x %:% Numeric %<-% 42
 x <- "text"  # Error!
 ```
 
+Or declare the type first and assign with a regular `<-`:
+
+```{r}
+#| error: TRUE
+
+y %:% Integer
+
+y <- 42L
+y <- "text"  # Error!
+```
+
 ## Why Type Safety in R?
 
 R is a dynamically typed language, which offers great flexibility but can lead to:
@@ -346,6 +357,10 @@ devtools::install_github("feddelegrand7/sicher")
 # 1. Annotate variables with types
 name %:% String %<-% "Alice"
 age %:% Numeric %<-% 30
+
+# 1b. Or declare the type first and assign later
+count %:% Integer
+count <- 42L
 
 # 2. Create custom types
 PositiveNumber <- create_type("positive number", 

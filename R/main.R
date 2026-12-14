@@ -1217,6 +1217,12 @@ create_union <- function(type1, type2) {
     if (inherits(type, "sicher_readonly")) return(list(type$base_type))
     if (inherits(type, "sicher_type")) return(list(type))
     if (is.null(type)) return(list(Null))
+    if (inherits(type, "sicher_typed_annotation")) {
+      stop(glue::glue(
+        "Put union types in parentheses: ",
+        "{type$var_name} %:% (Type1 | Type2)"
+      ), call. = FALSE)
+    }
     stop(glue::glue(
       "Union members must be sicher types (e.g. String | Numeric); ",
       "got {class(type)[1]}"
@@ -1380,46 +1386,94 @@ check_type <- function(value, type, context = NULL) {
 # =============================================================================
 
 create_typed_binding <- function(var_name, value, type, envir) {
-  is_readonly <- inherits(type, "sicher_readonly")
-  actual_type <- if (is_readonly) type$base_type else type
+  value <- enforce_type(value, unwrap_readonly(type), var_name)
+  bind_typed(var_name, type, envir, value = value)
+  invisible(value)
+}
 
-  value <- enforce_type(value, actual_type, var_name)
+unwrap_readonly <- function(type) {
+  if (inherits(type, "sicher_readonly")) type$base_type else type
+}
+
+# Replace `var_name` in `envir` with an active binding that checks
+# assignments. Without `value`, the variable is declared but unset: reading it
+# is an error until the first assignment. A `locked` variable cannot be
+# assigned; readonly variables lock themselves once they receive a value.
+bind_typed <- function(var_name, type, envir, value,
+                       locked = inherits(type, "sicher_readonly") && has_value) {
+  has_value <- !missing(value)
+
+  penv <- new.env(parent = emptyenv())
+  penv$value <- if (has_value) value
+  penv$has_value <- has_value
+  penv$type <- unwrap_readonly(type)
+  penv$readonly <- inherits(type, "sicher_readonly")
+  penv$locked <- locked
 
   if (exists(var_name, envir = envir, inherits = FALSE)) {
     rm(list = var_name, envir = envir)
   }
 
-  private_env <- new.env(parent = emptyenv())
-  private_env$value <- value
-  private_env$type <- actual_type
-  private_env$readonly <- is_readonly
-
   makeActiveBinding(
     sym = var_name,
-    fun = local({
-      penv <- private_env
-      vname <- var_name
-      function(new_value) {
-        if (missing(new_value)) {
-          penv$value
-        } else {
-          if (penv$readonly) {
-            stop(
-              glue::glue(
-                "Cannot reassign readonly variable '{vname}'. ",
-                "Remove Readonly() from the type declaration if mutation is needed."
-              ),
-              call. = FALSE
-            )
-          }
-          penv$value <- enforce_type(new_value, penv$type, vname)
-        }
-      }
-    }),
+    fun = typed_binding_function(penv, var_name),
     env = envir
   )
+}
 
-  invisible(value)
+typed_binding_function <- function(penv, vname) {
+  force(penv)
+  force(vname)
+  function(new_value) {
+    if (missing(new_value)) {
+      if (!penv$has_value) {
+        stop(
+          glue::glue(
+            "Variable '{vname}' is declared ({type_label(penv$type)}) but has no value yet. ",
+            "Assign one first, e.g. {vname} <- value."
+          ),
+          call. = FALSE
+        )
+      }
+      penv$value
+    } else {
+      if (penv$locked) {
+        stop(
+          glue::glue(
+            "Cannot reassign readonly variable '{vname}'. ",
+            "Remove Readonly() from the type declaration if mutation is needed."
+          ),
+          call. = FALSE
+        )
+      }
+      penv$value <- enforce_type(new_value, penv$type, vname)
+      penv$has_value <- TRUE
+      penv$locked <- penv$readonly
+    }
+  }
+}
+
+# `name %:% type` without a value. An existing value is checked and kept.
+declare_typed <- function(var_name, type, envir) {
+  if (!exists(var_name, envir = envir, inherits = FALSE)) {
+    return(bind_typed(var_name, type, envir))
+  }
+
+  state <- typed_binding_state(var_name, envir)
+  if (!is.null(state) && !state$has_value) {
+    return(bind_typed(var_name, type, envir))
+  }
+
+  value <- enforce_type(
+    get(var_name, envir = envir, inherits = FALSE),
+    unwrap_readonly(type),
+    var_name
+  )
+  # Declaring a readonly variable again allows one new assignment, so that a
+  # script with `k %:% Readonly(Double)` and `k <- 1` can be run twice.
+  locked <- inherits(type, "sicher_readonly") &&
+    !(!is.null(state) && state$readonly)
+  bind_typed(var_name, type, envir, value = value, locked = locked)
 }
 
 # =============================================================================
@@ -1633,22 +1687,80 @@ is_constant_expr <- function(expr) {
 #' Type annotation operator
 #'
 #' @description
-#' Creates a typed variable annotation used together with `\%<-\%`.
+#' Declares the type of a variable. Follow it with \code{\%<-\%} to assign a
+#' value in the same statement, or use it on its own and assign the value later
+#' with a regular \code{<-}.
 #'
 #' @param name Variable name (unevaluated).
-#' @param type Type specification (e.g., Integer, String, Double).
+#' @param type Type specification (e.g., Integer, String, Double). Put unions
+#'   and intersections in parentheses: \code{x \%:\% (Integer | String)}.
 #'
-#' @return A typed annotation object.
+#' @return A typed annotation object, invisibly.
+#'
+#' @details
+#' On its own, \code{x \%:\% Type} turns \code{x} into a typed variable in the
+#' current environment:
+#' \itemize{
+#'   \item Every later \code{x <- value} in that environment is checked.
+#'   \item Reading \code{x} before it has a value is an error. This includes
+#'     functions that read every variable at once, such as \code{mget()} or
+#'     \code{save.image()}. For the same reason, variables at the top level of
+#'     a package need a value: use \code{\%<-\%} there.
+#'   \item If \code{x} already has a value, the value is checked and kept. A
+#'     value of the wrong type is an error and leaves \code{x} unchanged.
+#'   \item A \code{\link{Readonly}()} variable accepts one assignment. If it
+#'     was declared on an existing regular variable, that value is final.
+#'     Declaring a readonly variable again allows one new assignment, so
+#'     scripts can be run twice.
+#' }
+#'
+#' With \code{options(sicher.mode = "off")} nothing is declared.
+#'
+#' @seealso \code{\link{type_of}()} and \code{\link{untype}()}
 #'
 #' @examples
+#' # Declare and assign in one statement
 #' x %:% Integer %<-% 5L
 #' name %:% String %<-% "Alice"
 #' id %:% (Integer | String) %<-% 42L
 #'
+#' # Declare first, assign later
+#' total %:% Numeric
+#' total <- 10
+#' try(total <- "ten")  # Error: Type error
+#'
+#' # Check a variable that already has a value
+#' city <- "Berlin"
+#' city %:% String
+#' try(city <- 1)       # Error: Type error
+#'
 #' @export
 `%:%` <- function(name, type) {
+  expr <- substitute(name)
+  annotation <- new_annotation(expr, type)
+
+  if (!identical(sicher_mode(), "off")) {
+    if (!is.name(expr)) {
+      stop(glue::glue(
+        "`%:%` expects a variable name on its left, e.g. x %:% Integer; ",
+        "got {annotation$var_name[1]}"
+      ), call. = FALSE)
+    }
+    if (!inherits(type, c("sicher_type", "sicher_union", "sicher_readonly"))) {
+      stop(glue::glue(
+        "`%:%` expects a type on its right, e.g. {annotation$var_name} %:% Integer; ",
+        "got {class(type)[1]}"
+      ), call. = FALSE)
+    }
+    declare_typed(annotation$var_name, type, parent.frame())
+  }
+
+  invisible(annotation)
+}
+
+new_annotation <- function(expr, type) {
   structure(
-    list(var_name = deparse(substitute(name)), type = type),
+    list(var_name = deparse(expr), type = type),
     class = "sicher_typed_annotation"
   )
 }
@@ -1656,9 +1768,10 @@ is_constant_expr <- function(expr) {
 #' Type-checked assignment operator
 #'
 #' @description
-#' Completes the typed assignment started with `\%:\%`.
+#' Completes the typed assignment started with \code{\%:\%}. To declare a
+#' variable without a value, use \code{\link{\%:\%}} on its own.
 #'
-#' @param typed_annotation Result of `\%:\%`.
+#' @param typed_annotation A typed annotation, \code{name \%:\% type}.
 #' @param value Value to assign.
 #'
 #' @return Invisibly returns the assigned value.
@@ -1671,6 +1784,14 @@ is_constant_expr <- function(expr) {
 #'
 #' @export
 `%<-%` <- function(typed_annotation, value) {
+  # Read `name %:% type` without running `%:%`, which would declare the
+  # variable and hide its current value from `value` (x %:% Double %<-% (x + 1)).
+  expr <- substitute(typed_annotation)
+  while (is.call(expr) && identical(expr[[1]], quote(`(`))) expr <- expr[[2]]
+  if (is.call(expr) && identical(expr[[1]], quote(`%:%`))) {
+    typed_annotation <- new_annotation(expr[[2]], eval(expr[[3]], parent.frame()))
+  }
+
   if (!inherits(typed_annotation, "sicher_typed_annotation")) {
     stop(
       "Use `%<-%` with `%:%`: `x %:% Type %<-% value`. ",

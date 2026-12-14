@@ -71,11 +71,12 @@ type_of <- function(x) {
 #' @description
 #' Turns a typed variable back into a regular variable holding the same
 #' value. Later assignments are no longer checked. Does nothing for
-#' variables that are not typed.
+#' variables that are not typed. A variable that was declared without a value
+#' is removed.
 #'
 #' @param x A variable name (unquoted).
 #'
-#' @return The variable's value, invisibly.
+#' @return The variable's value, invisibly (\code{NULL} if it has none).
 #'
 #' @examples
 #' count %:% Integer %<-% 1L
@@ -93,6 +94,7 @@ untype <- function(x) {
   if (is.null(state)) return(invisible(get(name, envir = env)))
   value <- state$value
   rm(list = name, envir = env)
+  if (!state$has_value) return(invisible(NULL))
   assign(name, value, envir = env)
   invisible(value)
 }
