@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>API Reference – sicher: Type Safety for R</title>
+<title>Reference – sicher</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -20,41 +20,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -65,6 +30,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./guide/json-and-apis.html" rel="prev">
+<link href="./images/favicon.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
@@ -72,10 +39,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-6421b3be0706f4170e48cd63271f3318.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-c6c8c86749e934554bf7c106c0d7b0dc.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-6421b3be0706f4170e48cd63271f3318.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-5b4ad623e5705c0698d39aec6f10cf02.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-99c9e5f7de4be59192cbccef85148cba.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-0bcdf8e91799342c45c810f3adcfb2b8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-99c9e5f7de4be59192cbccef85148cba.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -88,7 +59,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "/",
     "s"
   ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "No results",
     "search-matching-documents-text": "matching documents",
@@ -103,20 +73,186 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
+<style>html{ scroll-behavior: smooth; }</style>
 
 
-<link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./images/logo.svg" alt="sicher logo: a kangaroo holding a shield with an R" class="navbar-logo light-content">
+    <img src="./images/logo.svg" alt="sicher logo: a kangaroo holding a shield with an R" class="navbar-logo dark-content">
+    </a>
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">sicher: Type Safety for R</span>
+    <span class="navbar-title">sicher</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -126,16 +262,43 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Home</span></a>
+    <a class="nav-link active" href="./get-started.html" aria-current="page"> 
+<span class="menu-text">Get Started</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./features.html"> 
-<span class="menu-text">Features</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-guide" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Guide</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-guide">    
+        <li>
+    <a class="dropdown-item" href="./guide/types.html">
+ <span class="dropdown-text">Types and modifiers</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./guide/lists-and-data-frames.html">
+ <span class="dropdown-text">Lists and data frames</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guide/functions.html">
+ <span class="dropdown-text">Typed functions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guide/validation.html">
+ <span class="dropdown-text">Validating data</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guide/more-types.html">
+ <span class="dropdown-text">More type shapes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./guide/json-and-apis.html">
+ <span class="dropdown-text">JSON and APIs</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
-    <a class="nav-link active" href="./api.html" aria-current="page"> 
-<span class="menu-text">API Reference</span></a>
+    <a class="nav-link" href="./api.html"> 
+<span class="menu-text">Reference</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./playground.html"> 
@@ -143,105 +306,115 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://marketplace.visualstudio.com/items?itemName=feddelegrand7.sicher-vscode"> <i class="bi bi-code-square" role="img">
+</i> 
+<span class="menu-text">VS Code</span></a>
+  </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/feddelegrand7/sicher"> <i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://github.com/feddelegrand7/sicher"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./api.html">Reference</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#core-functions" id="toc-core-functions" class="nav-link active" data-scroll-target="#core-functions">Core Functions</a>
-  <ul class="collapse">
-  <li><a href="#typed_functionfn-params-.return" id="toc-typed_functionfn-params-.return" class="nav-link" data-scroll-target="#typed_functionfn-params-.return"><code>typed_function(fn, params, .return)</code></a></li>
-  <li><a href="#create_typename-checker" id="toc-create_typename-checker" class="nav-link" data-scroll-target="#create_typename-checker"><code>create_type(name, checker)</code></a></li>
-  <li><a href="#create_list_typetype_spec-extra-error-alias-null" id="toc-create_list_typetype_spec-extra-error-alias-null" class="nav-link" data-scroll-target="#create_list_typetype_spec-extra-error-alias-null"><code>create_list_type(type_spec, extra = "error", alias = NULL)</code></a></li>
-  <li><a href="#extendbase-extra" id="toc-extendbase-extra" class="nav-link" data-scroll-target="#extendbase-extra"><code>extend(base, extra)</code></a></li>
-  <li><a href="#create_dataframe_typecol_spec-extra-error-alias-null" id="toc-create_dataframe_typecol_spec-extra-error-alias-null" class="nav-link" data-scroll-target="#create_dataframe_typecol_spec-extra-error-alias-null"><code>create_dataframe_type(col_spec, extra = "error", alias = NULL)</code></a></li>
-  <li><a href="#infer_typeobj-strict-false" id="toc-infer_typeobj-strict-false" class="nav-link" data-scroll-target="#infer_typeobj-strict-false"><code>infer_type(obj, strict = FALSE)</code></a></li>
-  <li><a href="#enum..." id="toc-enum..." class="nav-link" data-scroll-target="#enum..."><code>Enum(...)</code></a></li>
-  <li><a href="#literal..." id="toc-literal..." class="nav-link" data-scroll-target="#literal..."><code>Literal(...)</code></a></li>
-  <li><a href="#listofelement_type" id="toc-listofelement_type" class="nav-link" data-scroll-target="#listofelement_type"><code>ListOf(element_type)</code></a></li>
-  <li><a href="#tuple..." id="toc-tuple..." class="nav-link" data-scroll-target="#tuple..."><code>Tuple(...)</code></a></li>
-  <li><a href="#recordkeys-values" id="toc-recordkeys-values" class="nav-link" data-scroll-target="#recordkeys-values"><code>Record(keys, values)</code></a></li>
-  <li><a href="#discriminatedunionkey-..." id="toc-discriminatedunionkey-..." class="nav-link" data-scroll-target="#discriminatedunionkey-..."><code>DiscriminatedUnion(key, ...)</code></a></li>
-  <li><a href="#lazyfn-name-lazy" id="toc-lazyfn-name-lazy" class="nav-link" data-scroll-target="#lazyfn-name-lazy"><code>Lazy(fn, name = "lazy")</code></a></li>
-  <li><a href="#functionofparams-.return" id="toc-functionofparams-.return" class="nav-link" data-scroll-target="#functionofparams-.return"><code>FunctionOf(params, .return)</code></a></li>
-  <li><a href="#brandtype-brand-and-brandvalue-type" id="toc-brandtype-brand-and-brandvalue-type" class="nav-link" data-scroll-target="#brandtype-brand-and-brandvalue-type"><code>Brand(type, brand)</code> and <code>brand(value, type)</code></a></li>
-  <li><a href="#factorlevels-null-matrixoftype-nrow-ncol-instanceofclass" id="toc-factorlevels-null-matrixoftype-nrow-ncol-instanceofclass" class="nav-link" data-scroll-target="#factorlevels-null-matrixoftype-nrow-ncol-instanceofclass"><code>Factor(levels = NULL)</code>, <code>MatrixOf(type, nrow, ncol)</code>, <code>InstanceOf(class)</code></a></li>
-  <li><a href="#hasmethods..." id="toc-hasmethods..." class="nav-link" data-scroll-target="#hasmethods..."><code>HasMethods(...)</code></a></li>
-  <li><a href="#match_typetype-...-.default-null" id="toc-match_typetype-...-.default-null" class="nav-link" data-scroll-target="#match_typetype-...-.default-null"><code>match_type(type, ..., .default = NULL)</code></a></li>
-  </ul></li>
-  <li><a href="#object-utilities" id="toc-object-utilities" class="nav-link" data-scroll-target="#object-utilities">Object Utilities</a></li>
-  <li><a href="#type-modifiers" id="toc-type-modifiers" class="nav-link" data-scroll-target="#type-modifiers">Type Modifiers</a>
-  <ul class="collapse">
-  <li><a href="#scalartype" id="toc-scalartype" class="nav-link" data-scroll-target="#scalartype"><code>Scalar(type)</code></a></li>
-  <li><a href="#readonlytype" id="toc-readonlytype" class="nav-link" data-scroll-target="#readonlytype"><code>Readonly(type)</code></a></li>
-  <li><a href="#optionaltype" id="toc-optionaltype" class="nav-link" data-scroll-target="#optionaltype"><code>Optional(type)</code></a></li>
-  <li><a href="#nonnatype" id="toc-nonnatype" class="nav-link" data-scroll-target="#nonnatype"><code>NonNA(type)</code></a></li>
-  <li><a href="#betweenmin-max" id="toc-betweenmin-max" class="nav-link" data-scroll-target="#betweenmin-max"><code>Between(min, max)</code></a></li>
-  <li><a href="#matchespattern" id="toc-matchespattern" class="nav-link" data-scroll-target="#matchespattern"><code>Matches(pattern)</code></a></li>
-  <li><a href="#nonemptytype" id="toc-nonemptytype" class="nav-link" data-scroll-target="#nonemptytype"><code>NonEmpty(type)</code></a></li>
-  <li><a href="#nullabletype" id="toc-nullabletype" class="nav-link" data-scroll-target="#nullabletype"><code>Nullable(type)</code></a></li>
-  <li><a href="#minlengthtype-n-maxlengthtype-n" id="toc-minlengthtype-n-maxlengthtype-n" class="nav-link" data-scroll-target="#minlengthtype-n-maxlengthtype-n"><code>MinLength(type, n)</code>, <code>MaxLength(type, n)</code></a></li>
-  <li><a href="#uniquetype" id="toc-uniquetype" class="nav-link" data-scroll-target="#uniquetype"><code>Unique(type)</code></a></li>
-  <li><a href="#refinetype-predicate-message-null-name-null" id="toc-refinetype-predicate-message-null-name-null" class="nav-link" data-scroll-target="#refinetype-predicate-message-null-name-null"><code>Refine(type, predicate, message = NULL, name = NULL)</code></a></li>
-  <li><a href="#checktype-fn" id="toc-checktype-fn" class="nav-link" data-scroll-target="#checktype-fn"><code>Check(type, fn)</code></a></li>
-  <li><a href="#transformtype-fn-output-null-and-pipe..." id="toc-transformtype-fn-output-null-and-pipe..." class="nav-link" data-scroll-target="#transformtype-fn-output-null-and-pipe..."><code>Transform(type, fn, output = NULL)</code> and <code>Pipe(...)</code></a></li>
-  <li><a href="#defaulttype-value" id="toc-defaulttype-value" class="nav-link" data-scroll-target="#defaulttype-value"><code>Default(type, value)</code></a></li>
-  <li><a href="#coercetype-using-null" id="toc-coercetype-using-null" class="nav-link" data-scroll-target="#coercetype-using-null"><code>Coerce(type, using = NULL)</code></a></li>
-  <li><a href="#aliastype-alias" id="toc-aliastype-alias" class="nav-link" data-scroll-target="#aliastype-alias"><code>Alias(type, alias)</code></a></li>
-  <li><a href="#describetype-description-null-title-null-examples-null" id="toc-describetype-description-null-title-null-examples-null" class="nav-link" data-scroll-target="#describetype-description-null-title-null-examples-null"><code>Describe(type, description = NULL, title = NULL, examples = NULL)</code></a></li>
-  </ul></li>
-  <li><a href="#validation" id="toc-validation" class="nav-link" data-scroll-target="#validation">Validation</a>
-  <ul class="collapse">
-  <li><a href="#check_typevalue-type-context-null" id="toc-check_typevalue-type-context-null" class="nav-link" data-scroll-target="#check_typevalue-type-context-null"><code>check_type(value, type, context = NULL)</code></a></li>
-  <li><a href="#is_typevalue-type" id="toc-is_typevalue-type" class="nav-link" data-scroll-target="#is_typevalue-type"><code>is_type(value, type)</code></a></li>
-  <li><a href="#parse_asvalue-type-context-null-and-safe_parsevalue-type-context-null" id="toc-parse_asvalue-type-context-null-and-safe_parsevalue-type-context-null" class="nav-link" data-scroll-target="#parse_asvalue-type-context-null-and-safe_parsevalue-type-context-null"><code>parse_as(value, type, context = NULL)</code> and <code>safe_parse(value, type, context = NULL)</code></a></li>
-  <li><a href="#validate_jsonjson-type-safe-false-..." id="toc-validate_jsonjson-type-safe-false-..." class="nav-link" data-scroll-target="#validate_jsonjson-type-safe-false-..."><code>validate_json(json, type, safe = FALSE, ...)</code></a></li>
-  <li><a href="#to_json_schematype-json-false" id="toc-to_json_schematype-json-false" class="nav-link" data-scroll-target="#to_json_schematype-json-false"><code>to_json_schema(type, json = FALSE)</code></a></li>
-  <li><a href="#dump_asvalue-type-by_alias-true-exclude_null-false" id="toc-dump_asvalue-type-by_alias-true-exclude_null-false" class="nav-link" data-scroll-target="#dump_asvalue-type-by_alias-true-exclude_null-false"><code>dump_as(value, type, by_alias = TRUE, exclude_null = FALSE)</code></a></li>
-  <li><a href="#to_jsonvalue-type-by_alias-true-exclude_null-false-pretty-false-..." id="toc-to_jsonvalue-type-by_alias-true-exclude_null-false-pretty-false-..." class="nav-link" data-scroll-target="#to_jsonvalue-type-by_alias-true-exclude_null-false-pretty-false-..."><code>to_json(value, type, by_alias = TRUE, exclude_null = FALSE, pretty = FALSE, ...)</code></a></li>
-  <li><a href="#parse_envtype-prefix-env-sys.getenv-case_sensitive-false" id="toc-parse_envtype-prefix-env-sys.getenv-case_sensitive-false" class="nav-link" data-scroll-target="#parse_envtype-prefix-env-sys.getenv-case_sensitive-false"><code>parse_env(type, prefix = "", env = Sys.getenv(), case_sensitive = FALSE)</code></a></li>
-  <li><a href="#field_errorsx-and-problem_jsonx-status-400l-title-invalid-request-type-aboutblank-instance-null" id="toc-field_errorsx-and-problem_jsonx-status-400l-title-invalid-request-type-aboutblank-instance-null" class="nav-link" data-scroll-target="#field_errorsx-and-problem_jsonx-status-400l-title-invalid-request-type-aboutblank-instance-null"><code>field_errors(x)</code> and <code>problem_json(x, status = 400L, title = "Invalid request", type = "about:blank", instance = NULL)</code></a></li>
-  <li><a href="#type_ofx-and-untypex" id="toc-type_ofx-and-untypex" class="nav-link" data-scroll-target="#type_ofx-and-untypex"><code>type_of(x)</code> and <code>untype(x)</code></a></li>
-  </ul></li>
-  <li><a href="#operators" id="toc-operators" class="nav-link" data-scroll-target="#operators">Operators</a>
-  <ul class="collapse">
-  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section"><code>%:%</code></a></li>
-  <li><a href="#section-1" id="toc-section-1" class="nav-link" data-scroll-target="#section-1"><code>%&lt;-%</code></a></li>
-  <li><a href="#section-2" id="toc-section-2" class="nav-link" data-scroll-target="#section-2"><code>|</code></a></li>
-  <li><a href="#section-3" id="toc-section-3" class="nav-link" data-scroll-target="#section-3"><code>&amp;</code></a></li>
-  <li><a href="#size" id="toc-size" class="nav-link" data-scroll-target="#size"><code>[size]</code></a></li>
-  </ul></li>
-  <li><a href="#built-in-types" id="toc-built-in-types" class="nav-link" data-scroll-target="#built-in-types">Built-in Types</a>
-  <ul class="collapse">
-  <li><a href="#primitive-types" id="toc-primitive-types" class="nav-link" data-scroll-target="#primitive-types">Primitive Types</a></li>
-  </ul></li>
-  <li><a href="#error-handling" id="toc-error-handling" class="nav-link" data-scroll-target="#error-handling">Error Handling</a></li>
-  <li><a href="#global-options" id="toc-global-options" class="nav-link" data-scroll-target="#global-options">Global Options</a></li>
-  </ul>
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./get-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Get started</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Guide</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./guide/types.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Types and modifiers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./guide/lists-and-data-frames.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lists and data frames</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./guide/functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Typed functions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./guide/validation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Validating data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./guide/more-types.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">More type shapes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./guide/json-and-apis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">JSON and APIs</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./api.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Reference</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
 </nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
+
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">API Reference</h1>
+<h1 class="title">Reference</h1>
+<p class="subtitle lead">Every function in sicher, grouped by what it is for. Each group links to the guide page that explains it.</p>
 </div>
 
 
@@ -258,717 +431,425 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="core-functions" class="level2">
-<h2 class="anchored" data-anchor-id="core-functions">Core Functions</h2>
-<section id="typed_functionfn-params-.return" class="level3">
-<h3 class="anchored" data-anchor-id="typed_functionfn-params-.return"><code>typed_function(fn, params, .return)</code></h3>
-<p>Wraps a function with runtime type checks for its parameters and, optionally, its return value.</p>
-<p><strong>Parameters:</strong> - <code>fn</code>: The function to wrap. Its formals are preserved so callers use the same signature. - <code>params</code>: A named list mapping parameter names to their types (e.g.&nbsp;<code>list(x = Numeric, y = String)</code>). Only listed parameters are checked. Defaults to an empty list (no parameter checking). - <code>.return</code>: Optional return type. When <code>NULL</code> (the default), the return value is not checked. Accepts any <code>sicher_type</code> or <code>sicher_union</code>.</p>
-<p><strong>Returns:</strong> A function with S3 class <code>"sicher_typed_function"</code> that validates types on every call and delegates argument passing to <code>fn</code> unchanged.</p>
-<p><strong>Example:</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>add <span class="ot">&lt;-</span> <span class="fu">typed_function</span>(</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">function</span>(x, y) x <span class="sc">+</span> y,</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">params  =</span> <span class="fu">list</span>(<span class="at">x =</span> Numeric, <span class="at">y =</span> Numeric),</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">.return =</span> Numeric</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>greet <span class="ot">&lt;-</span> <span class="fu">typed_function</span>(</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">function</span>(name, <span class="at">title =</span> <span class="cn">NULL</span>) {</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">is.null</span>(title)) <span class="fu">paste</span>(<span class="st">"Hello,"</span>, name)</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span> <span class="fu">paste</span>(<span class="st">"Hello,"</span>, title, name)</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  },</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">params =</span> <span class="fu">list</span>(<span class="at">name =</span> String, <span class="at">title =</span> <span class="fu">Optional</span>(String))</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-simple callout-tip">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
-</section>
-<section id="create_typename-checker" class="level3">
-<h3 class="anchored" data-anchor-id="create_typename-checker"><code>create_type(name, checker)</code></h3>
-<p>Creates a new type with a name and validation function.</p>
-<p><strong>Parameters:</strong> - <code>name</code>: Character string for error messages - <code>checker</code>: Function that returns TRUE/FALSE for validation</p>
-<p><strong>Example:</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>Even <span class="ot">&lt;-</span> <span class="fu">create_type</span>(<span class="st">"even"</span>, <span class="cf">function</span>(x) <span class="fu">is.numeric</span>(x) <span class="sc">&amp;&amp;</span> <span class="fu">all</span>(x <span class="sc">%%</span> <span class="dv">2</span> <span class="sc">==</span> <span class="dv">0</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="create_list_typetype_spec-extra-error-alias-null" class="level3">
-<h3 class="anchored" data-anchor-id="create_list_typetype_spec-extra-error-alias-null"><code>create_list_type(type_spec, extra = "error", alias = NULL)</code></h3>
-<p>Creates a type for lists with specific field requirements.</p>
-<p><strong>Parameters:</strong> - <code>type_spec</code>: Named list where names are field names and values are <code>sicher_type</code> or <code>sicher_union</code> objects - <code>extra</code>: What to do with fields that are not in <code>type_spec</code>: <code>"error"</code> (default) rejects them, <code>"allow"</code> keeps them unchecked, and <code>"drop"</code> removes them from the parsed value. - <code>alias</code>: Optional external names for every field: a naming convention (<code>"camel"</code>, <code>"pascal"</code>, <code>"snake"</code> or <code>"kebab"</code>) or a function from field name to external name. Fields are read from their external name (or their R name) and stored under the R name. Fields wrapped in <code>Alias()</code> keep their own alias.</p>
-<p><strong>Returns:</strong> A <code>sicher_type</code> that validates list fields, rejects missing required fields, and handles unknown fields according to <code>extra</code>. The original field specification is stored internally so it can be reused by <code>extend()</code>, <code>Pick()</code>, <code>Omit()</code>, <code>Partial()</code>, <code>Required()</code> and <code>KeyOf()</code>.</p>
-<p><strong>Example:</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>Person <span class="ot">&lt;-</span> <span class="fu">create_list_type</span>(<span class="fu">list</span>(<span class="at">name =</span> String, <span class="at">age =</span> Numeric))</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>Loose <span class="ot">&lt;-</span> <span class="fu">create_list_type</span>(<span class="fu">list</span>(<span class="at">name =</span> String), <span class="at">extra =</span> <span class="st">"allow"</span>)</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">check_type</span>(<span class="fu">list</span>(<span class="at">name =</span> <span class="st">"Ann"</span>, <span class="at">note =</span> <span class="st">"kept"</span>), Loose)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] TRUE</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>Strict <span class="ot">&lt;-</span> <span class="fu">create_list_type</span>(<span class="fu">list</span>(<span class="at">name =</span> String), <span class="at">extra =</span> <span class="st">"drop"</span>)</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">parse_as</span>(<span class="fu">list</span>(<span class="at">name =</span> <span class="st">"Ann"</span>, <span class="at">note =</span> <span class="st">"removed"</span>), Strict)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>$name
-[1] "Ann"</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>Account <span class="ot">&lt;-</span> <span class="fu">create_list_type</span>(<span class="fu">list</span>(<span class="at">account_id =</span> Integer, <span class="at">created_at =</span> String), <span class="at">alias =</span> <span class="st">"camel"</span>)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">parse_as</span>(<span class="fu">list</span>(<span class="at">accountId =</span> <span class="dv">1</span>L, <span class="at">createdAt =</span> <span class="st">"2024-01-05"</span>), Account)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>$account_id
-[1] 1
-
-$created_at
-[1] "2024-01-05"</code></pre>
+<div class="callout-body-container">
+<p>Every function also has a help page in R, with all its arguments and more examples: run <code>?create_list_type</code>, or <code>help(package = "sicher")</code> for the list.</p>
 </div>
 </div>
-</section>
-<section id="extendbase-extra" class="level3">
-<h3 class="anchored" data-anchor-id="extendbase-extra"><code>extend(base, extra)</code></h3>
-<p>Creates a new structured type by extending an existing one created with <code>create_list_type()</code> or <code>create_dataframe_type()</code>. The result keeps the base type’s <code>extra</code> setting.</p>
-<p><strong>Parameters:</strong> - <code>base</code>: A <code>sicher_type</code> returned by <code>create_list_type()</code> or <code>create_dataframe_type()</code>. Primitive types and arbitrary <code>create_type()</code> validators cannot be extended because they do not carry a field specification. - <code>extra</code>: Named list of additional fields to merge into the base schema. Values must be <code>sicher_type</code> or <code>sicher_union</code> objects.</p>
-<p><strong>Returns:</strong> A new <code>sicher_type</code> created from the merged field specification. Fields declared in <code>extra</code> override fields with the same name in <code>base</code>; when that happens, <code>extend()</code> emits a warning.</p>
-<p><strong>Example:</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>Person <span class="ot">&lt;-</span> <span class="fu">create_list_type</span>(<span class="fu">list</span>(</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">name =</span> String,</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">age =</span> Numeric</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>))</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>Employee <span class="ot">&lt;-</span> <span class="fu">extend</span>(Person, <span class="fu">list</span>(</span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">role =</span> String,</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">department =</span> <span class="fu">Optional</span>(String)</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>))</span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>Manager <span class="ot">&lt;-</span> <span class="fu">extend</span>(Employee, <span class="fu">list</span>(</span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">reports =</span> Numeric</span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>))</span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>Rows      <span class="ot">&lt;-</span> <span class="fu">create_dataframe_type</span>(<span class="fu">list</span>(<span class="at">id =</span> Integer))</span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>NamedRows <span class="ot">&lt;-</span> <span class="fu">extend</span>(Rows, <span class="fu">list</span>(<span class="at">name =</span> String))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</section>
-<section id="create_dataframe_typecol_spec-extra-error-alias-null" class="level3">
-<h3 class="anchored" data-anchor-id="create_dataframe_typecol_spec-extra-error-alias-null"><code>create_dataframe_type(col_spec, extra = "error", alias = NULL)</code></h3>
-<p>Creates a type for data frames with column specifications.</p>
-<p><strong>Parameters:</strong> - <code>col_spec</code>: Named list where names are column names and values are types - <code>extra</code>: What to do with columns that are not in <code>col_spec</code>: <code>"error"</code> (default), <code>"allow"</code> or <code>"drop"</code>, as in <code>create_list_type()</code>. - <code>alias</code>: Optional external column names (a naming convention or a function), as in <code>create_list_type()</code>. Columns are renamed to their R names.</p>
-<p><strong>Example:</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>Table <span class="ot">&lt;-</span> <span class="fu">create_dataframe_type</span>(<span class="fu">list</span>(<span class="at">id =</span> Integer, <span class="at">name =</span> String))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="infer_typeobj-strict-false" class="level3">
-<h3 class="anchored" data-anchor-id="infer_typeobj-strict-false"><code>infer_type(obj, strict = FALSE)</code></h3>
-<p>Infers a type from an example value. Factors, <code>Date</code> and <code>POSIXct</code> values are inferred as <code>Factor()</code>, <code>Date</code> and <code>DateTime</code>. With <code>strict = TRUE</code>, the observed lengths are also locked in with <code>Scalar()</code> and <code>[n]</code>.</p>
-<p><strong>Example:</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">infer_type</span>(<span class="fu">list</span>(<span class="at">name =</span> <span class="st">"Ann"</span>, <span class="at">joined =</span> <span class="fu">as.Date</span>(<span class="st">"2024-01-01"</span>), <span class="at">size =</span> <span class="fu">factor</span>(<span class="st">"M"</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>&lt;type: {name: string, joined: date, size: factor&lt;"M"&gt;} &gt;</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">infer_type</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>), <span class="at">strict =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>&lt;type: double[3] &gt;</code></pre>
-</div>
-</div>
-</section>
-<section id="enum..." class="level3">
-<h3 class="anchored" data-anchor-id="enum..."><code>Enum(...)</code></h3>
-<p>Creates a type that only accepts values from a fixed set.</p>
-<p><strong>Parameters:</strong> - <code>...</code>: Allowed scalar values, or a single atomic vector containing the allowed values</p>
-<p><strong>Example:</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>status <span class="sc">%:%</span> <span class="fu">Enum</span>(<span class="st">"draft"</span>, <span class="st">"published"</span>, <span class="st">"archived"</span>) <span class="sc">%&lt;-%</span> <span class="st">"draft"</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>priority <span class="sc">%:%</span> <span class="fu">Enum</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>) <span class="sc">%&lt;-%</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>)</span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>status <span class="ot">&lt;-</span> <span class="st">"published"</span></span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>status <span class="ot">&lt;-</span> <span class="st">"Ho!"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-error">
-<pre><code>Error: Type error in 'status': Expected enum["draft", "published", "archived"], got string
-Received: Ho!</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>priority <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">1</span>)</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>priority <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">100000</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-error">
-<pre><code>Error: Type error in 'priority': Expected enum[1, 2, 3], got double of length 4
-Received: [3, 2, 1, 1e+05]</code></pre>
-</div>
-</div>
-<p><code>Enum(...)</code> builds a regular <code>sicher_type</code>, so it works anywhere another type works:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>status <span class="sc">%:%</span> <span class="fu">Enum</span>(<span class="st">"draft"</span>, <span class="st">"published"</span>, <span class="st">"archived"</span>) <span class="sc">%&lt;-%</span> <span class="st">"draft"</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>review <span class="ot">&lt;-</span> <span class="fu">typed_function</span>(</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">function</span>(state) <span class="fu">paste</span>(<span class="st">"State:"</span>, state),</span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">params =</span> <span class="fu">list</span>(<span class="at">state =</span> <span class="fu">Enum</span>(<span class="st">"draft"</span>, <span class="st">"published"</span>, <span class="st">"archived"</span>)),</span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">.return =</span> String</span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a><span class="fu">review</span>(<span class="st">"published"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] "State: published"</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">review</span>(<span class="st">"hola"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-error">
-<pre><code>Error: Type error in 'state': Expected enum["draft", "published", "archived"], got string
-Received: hola</code></pre>
-</div>
-</div>
-</section>
-<section id="literal..." class="level3">
-<h3 class="anchored" data-anchor-id="literal..."><code>Literal(...)</code></h3>
-<p>Creates a type that only accepts exact scalar atomic literals.</p>
-<p><strong>Parameters:</strong> - <code>...</code>: Allowed scalar atomic literal values</p>
-<p><strong>Example:</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>direction <span class="sc">%:%</span> <span class="fu">Literal</span>(<span class="st">"left"</span>, <span class="st">"right"</span>) <span class="sc">%&lt;-%</span> <span class="st">"left"</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>direction <span class="ot">&lt;-</span> <span class="st">"right"</span></span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>direction <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"left"</span>, <span class="st">"right"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-error">
-<pre><code>Error: Type error in 'direction': Expected literal["left", "right"], got string of length 2
-Received: [left, right]</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>status_code <span class="sc">%:%</span> <span class="fu">Literal</span>(<span class="dv">200</span>, <span class="dv">404</span>) <span class="sc">%&lt;-%</span> <span class="dv">200</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>status_code <span class="ot">&lt;-</span> <span class="dv">404</span></span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>status_code <span class="ot">&lt;-</span> <span class="dv">200</span>L</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-error">
-<pre><code>Error: Type error in 'status_code': Expected literal[200, 404], got integer
-Received: 200</code></pre>
-</div>
-</div>
-<p><code>Literal(...)</code> is stricter than <code>Enum(...)</code>: it accepts only length-1 atomic values and compares them exactly, so <code>200</code> and <code>200L</code> are different literals.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>move <span class="ot">&lt;-</span> <span class="fu">typed_function</span>(</span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">function</span>(direction) <span class="fu">paste</span>(<span class="st">"Moving"</span>, direction),</span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">params =</span> <span class="fu">list</span>(<span class="at">direction =</span> <span class="fu">Literal</span>(<span class="st">"left"</span>, <span class="st">"right"</span>)),</span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">.return =</span> String</span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a><span class="fu">move</span>(<span class="st">"left"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] "Moving left"</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">move</span>(<span class="st">"up"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-error">
-<pre><code>Error: Type error in 'direction': Expected literal["left", "right"], got string
-Received: up</code></pre>
-</div>
-</div>
-</section>
-<section id="listofelement_type" class="level3">
-<h3 class="anchored" data-anchor-id="listofelement_type"><code>ListOf(element_type)</code></h3>
-<p>Creates a type for homogeneous lists.</p>
-<p><strong>Parameters:</strong> - <code>element_type</code>: Type that each list element must satisfy</p>
-<p><strong>Example:</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>Numbers <span class="ot">&lt;-</span> <span class="fu">ListOf</span>(Numeric)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="tuple..." class="level3">
-<h3 class="anchored" data-anchor-id="tuple..."><code>Tuple(...)</code></h3>
-<p>A list with a fixed number of elements, each with its own type.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>Point <span class="ot">&lt;-</span> <span class="fu">Tuple</span>(Numeric, Numeric)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="recordkeys-values" class="level3">
-<h3 class="anchored" data-anchor-id="recordkeys-values"><code>Record(keys, values)</code></h3>
-<p>A named list (or named vector) with arbitrary keys. With one argument, keys default to <code>String</code>.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>Scores <span class="ot">&lt;-</span> <span class="fu">Record</span>(String, Numeric)</span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>Prices <span class="ot">&lt;-</span> <span class="fu">Record</span>(Numeric)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="discriminatedunionkey-..." class="level3">
-<h3 class="anchored" data-anchor-id="discriminatedunionkey-..."><code>DiscriminatedUnion(key, ...)</code></h3>
-<p>A union of list types selected by the value of the <code>key</code> field. Name each member with its discriminator value, or give each member a <code>key = Literal(value)</code> field.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>Shape <span class="ot">&lt;-</span> <span class="fu">DiscriminatedUnion</span>(</span>
-<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"kind"</span>,</span>
-<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">circle =</span> <span class="fu">create_list_type</span>(<span class="fu">list</span>(<span class="at">radius =</span> Numeric)),</span>
-<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">square =</span> <span class="fu">create_list_type</span>(<span class="fu">list</span>(<span class="at">side =</span> Numeric))</span>
-<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="lazyfn-name-lazy" class="level3">
-<h3 class="anchored" data-anchor-id="lazyfn-name-lazy"><code>Lazy(fn, name = "lazy")</code></h3>
-<p>Defers building a type until it is used, for recursive types.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>Tree <span class="ot">&lt;-</span> <span class="fu">create_list_type</span>(<span class="fu">list</span>(</span>
-<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">value =</span> Numeric,</span>
-<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">children =</span> <span class="fu">ListOf</span>(<span class="fu">Lazy</span>(<span class="cf">function</span>() Tree, <span class="at">name =</span> <span class="st">"Tree"</span>))</span>
-<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="functionofparams-.return" class="level3">
-<h3 class="anchored" data-anchor-id="functionofparams-.return"><code>FunctionOf(params, .return)</code></h3>
-<p>A function with the given parameters. Checked functions are wrapped with <code>typed_function()</code>, so later calls are checked too.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>Formatter <span class="ot">&lt;-</span> <span class="fu">FunctionOf</span>(<span class="fu">list</span>(<span class="at">x =</span> Numeric), <span class="at">.return =</span> String)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="brandtype-brand-and-brandvalue-type" class="level3">
-<h3 class="anchored" data-anchor-id="brandtype-brand-and-brandvalue-type"><code>Brand(type, brand)</code> and <code>brand(value, type)</code></h3>
-<p>Nominal types: <code>brand()</code> checks a value against the base type and adds the brand as a class.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>UserId <span class="ot">&lt;-</span> <span class="fu">Brand</span>(<span class="fu">Scalar</span>(String), <span class="st">"UserId"</span>)</span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>uid <span class="ot">&lt;-</span> <span class="fu">brand</span>(<span class="st">"u-1"</span>, UserId)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="factorlevels-null-matrixoftype-nrow-ncol-instanceofclass" class="level3">
-<h3 class="anchored" data-anchor-id="factorlevels-null-matrixoftype-nrow-ncol-instanceofclass"><code>Factor(levels = NULL)</code>, <code>MatrixOf(type, nrow, ncol)</code>, <code>InstanceOf(class)</code></h3>
-<p>Factors (optionally with exact levels), matrices (optionally with an element type and dimensions) and objects inheriting from a class (S3, S4 or R6).</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>Size  <span class="ot">&lt;-</span> <span class="fu">Factor</span>(<span class="fu">c</span>(<span class="st">"S"</span>, <span class="st">"M"</span>, <span class="st">"L"</span>))</span>
-<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>Grid  <span class="ot">&lt;-</span> <span class="fu">MatrixOf</span>(Numeric, <span class="at">nrow =</span> <span class="dv">3</span>, <span class="at">ncol =</span> <span class="dv">3</span>)</span>
-<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>Model <span class="ot">&lt;-</span> <span class="fu">InstanceOf</span>(<span class="st">"lm"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="hasmethods..." class="level3">
-<h3 class="anchored" data-anchor-id="hasmethods..."><code>HasMethods(...)</code></h3>
-<p>Objects with methods for the given generics, whatever their class: S3 methods other than <code>default</code> (implicit classes such as <code>numeric</code> count), S4 methods, and function fields of R6 objects.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>Model <span class="ot">&lt;-</span> <span class="fu">HasMethods</span>(<span class="st">"predict"</span>, <span class="st">"residuals"</span>)</span>
-<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="fu">is_type</span>(<span class="fu">lm</span>(mpg <span class="sc">~</span> wt, <span class="at">data =</span> mtcars), Model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] TRUE</code></pre>
-</div>
-</div>
-</section>
-<section id="match_typetype-...-.default-null" class="level3">
-<h3 class="anchored" data-anchor-id="match_typetype-...-.default-null"><code>match_type(type, ..., .default = NULL)</code></h3>
-<p>Builds a function that checks a value against <code>type</code> and calls the handler for its case: a <code>DiscriminatedUnion()</code> tag, an <code>Enum()</code>/<code>Literal()</code> value, a <code>Factor(levels = ...)</code> level, or a union member (named by its type name, e.g.&nbsp;<code>integer</code>). Missing handlers are an error unless <code>.default</code> is given; handlers for cases that do not exist are always an error.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>describe <span class="ot">&lt;-</span> <span class="fu">match_type</span>(Integer <span class="sc">|</span> String,</span>
-<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">integer =</span> <span class="cf">function</span>(x) <span class="st">"a number"</span>,</span>
-<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">string =</span> <span class="cf">function</span>(x) <span class="st">"some text"</span></span>
-<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a><span class="fu">describe</span>(<span class="dv">1</span>L)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] "a number"</code></pre>
-</div>
-</div>
-</section>
-</section>
-<section id="object-utilities" class="level2">
-<h2 class="anchored" data-anchor-id="object-utilities">Object Utilities</h2>
-<p>These work on types created with <code>create_list_type()</code> or <code>create_dataframe_type()</code> and keep their <code>extra</code> and <code>alias</code> settings.</p>
+<div class="reference">
+<section id="typed-variables" class="level2">
+<h2 class="anchored" data-anchor-id="typed-variables">Typed variables</h2>
+<p><a href="./get-started.html#give-a-variable-a-type">Get started</a> · <a href="./guide/types.html#working-with-typed-variables">Working with typed variables</a></p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 55%">
-<col style="width: 44%">
+<col style="width: 50%">
+<col style="width: 50%">
 </colgroup>
-<thead>
-<tr class="header">
-<th>Function</th>
-<th>Result</th>
-</tr>
-</thead>
 <tbody>
 <tr class="odd">
-<td><code>Pick(type, ...)</code></td>
-<td>only the named fields</td>
+<td><code>x %:% Type</code></td>
+<td>Declare <code>x</code> with a type; later assignments are checked. Checks the value if <code>x</code> has one</td>
 </tr>
 <tr class="even">
-<td><code>Omit(type, ...)</code></td>
-<td>all fields except the named ones</td>
+<td><code>x %:% Type %&lt;-% value</code></td>
+<td>Declare <code>x</code> and assign its first value</td>
 </tr>
 <tr class="odd">
-<td><code>Partial(type)</code></td>
-<td>every field optional</td>
+<td><code>type_of(x)</code></td>
+<td>The type of a typed variable</td>
 </tr>
 <tr class="even">
-<td><code>Required(type)</code></td>
-<td>every field required (<code>Nullable()</code> fields stay nullable)</td>
+<td><code>untype(x)</code></td>
+<td>Make <code>x</code> a plain variable again</td>
 </tr>
 <tr class="odd">
-<td><code>KeyOf(type)</code></td>
-<td>an <code>Enum()</code> of the field names</td>
+<td><code>infer_type(value, strict = FALSE)</code></td>
+<td>Suggest a type from an example value</td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="type-modifiers" class="level2">
-<h2 class="anchored" data-anchor-id="type-modifiers">Type Modifiers</h2>
-<section id="scalartype" class="level3">
-<h3 class="anchored" data-anchor-id="scalartype"><code>Scalar(type)</code></h3>
-<p>Requires exactly one element (length 1). Also accepts union types.</p>
-<p><strong>Example:</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>SingleValue <span class="ot">&lt;-</span> <span class="fu">Scalar</span>(Numeric)</span>
-<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>Id <span class="ot">&lt;-</span> <span class="fu">Scalar</span>(String <span class="sc">|</span> Numeric)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<section id="typed-functions" class="level2">
+<h2 class="anchored" data-anchor-id="typed-functions">Typed functions</h2>
+<p><a href="./guide/functions.html">Typed functions</a></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><code>typed_function(fn, params, .return)</code></td>
+<td>Check the arguments and the result of a function</td>
+</tr>
+<tr class="even">
+<td><code>FunctionOf(params, .return)</code></td>
+<td>The type of a function with these arguments</td>
+</tr>
+<tr class="odd">
+<td><code>HasMethods(...)</code></td>
+<td>Any object with methods for these generics</td>
+</tr>
+</tbody>
+</table>
 </section>
-<section id="readonlytype" class="level3">
-<h3 class="anchored" data-anchor-id="readonlytype"><code>Readonly(type)</code></h3>
-<p>Prevents reassignment after initial value.</p>
-<p><strong>Example:</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>Constant <span class="ot">&lt;-</span> <span class="fu">Readonly</span>(String)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<section id="basic-types" class="level2">
+<h2 class="anchored" data-anchor-id="basic-types">Basic types</h2>
+<p><a href="./guide/types.html#basic-types">Basic types</a></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><code>Integer</code>, <code>Double</code>, <code>Numeric</code></td>
+<td>Integer, double, or either</td>
+</tr>
+<tr class="even">
+<td><code>String</code>, <code>Bool</code></td>
+<td>Character and logical vectors</td>
+</tr>
+<tr class="odd">
+<td><code>List</code>, <code>DataFrame</code>, <code>Function</code>, <code>Environment</code></td>
+<td>Containers</td>
+</tr>
+<tr class="even">
+<td><code>Date</code>, <code>DateTime</code></td>
+<td><code>Date</code> and <code>POSIXct</code></td>
+</tr>
+<tr class="odd">
+<td><code>Any</code>, <code>Null</code></td>
+<td>Anything; only <code>NULL</code></td>
+</tr>
+<tr class="even">
+<td><code>Positive</code>, <code>NonNegative</code>, <code>Whole</code></td>
+<td>Numbers <code>&gt; 0</code>, <code>&gt;= 0</code>, whole numbers</td>
+</tr>
+<tr class="odd">
+<td><code>Factor(levels)</code></td>
+<td>A factor, with these levels</td>
+</tr>
+<tr class="even">
+<td><code>MatrixOf(type, nrow, ncol)</code></td>
+<td>A matrix</td>
+</tr>
+<tr class="odd">
+<td><code>InstanceOf(class)</code></td>
+<td>An object of an S3, S4 or R6 class</td>
+</tr>
+</tbody>
+</table>
 </section>
-<section id="optionaltype" class="level3">
-<h3 class="anchored" data-anchor-id="optionaltype"><code>Optional(type)</code></h3>
-<p>Allows NULL in addition to the base type.</p>
-<p><strong>Example:</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>MaybeString <span class="ot">&lt;-</span> <span class="fu">Optional</span>(String)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<section id="modifiers" class="level2">
+<h2 class="anchored" data-anchor-id="modifiers">Modifiers</h2>
+<p><a href="./guide/types.html#modifiers">Modifiers</a></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><code>Scalar(T)</code></td>
+<td>Exactly one value</td>
+</tr>
+<tr class="even">
+<td><code>T[n]</code></td>
+<td>Exactly <code>n</code> values</td>
+</tr>
+<tr class="odd">
+<td><code>Optional(T)</code></td>
+<td><code>T</code> or <code>NULL</code>; a list field may be left out</td>
+</tr>
+<tr class="even">
+<td><code>Nullable(T)</code></td>
+<td>A list field that must be there, but may be <code>NULL</code></td>
+</tr>
+<tr class="odd">
+<td><code>Readonly(T)</code></td>
+<td>Can’t be reassigned</td>
+</tr>
+<tr class="even">
+<td><code>NonNA(T)</code></td>
+<td>No <code>NA</code></td>
+</tr>
+<tr class="odd">
+<td><code>NonEmpty(T)</code></td>
+<td>At least one element or row</td>
+</tr>
+<tr class="even">
+<td><code>Between(min, max)</code></td>
+<td>Numbers in <code>[min, max]</code></td>
+</tr>
+<tr class="odd">
+<td><code>Matches(pattern)</code></td>
+<td>Strings matching a regular expression</td>
+</tr>
+<tr class="even">
+<td><code>MinLength(T, n)</code>, <code>MaxLength(T, n)</code></td>
+<td>At least / at most <code>n</code> elements</td>
+</tr>
+<tr class="odd">
+<td><code>Unique(T)</code></td>
+<td>No duplicates</td>
+</tr>
+<tr class="even">
+<td><code>Refine(T, predicate, message)</code></td>
+<td>Add a rule of your own</td>
+</tr>
+<tr class="odd">
+<td><code>Check(T, fn)</code></td>
+<td>Add rules that report problems per field</td>
+</tr>
+</tbody>
+</table>
 </section>
-<section id="nonnatype" class="level3">
-<h3 class="anchored" data-anchor-id="nonnatype"><code>NonNA(type)</code></h3>
-<p>Rejects any value that contains at least one <code>NA</code>. The underlying type is validated first; <code>NonNA</code> adds an extra NA-free guarantee on top. Works with any <code>sicher_type</code> or <code>sicher_union</code>, including complex types produced by <code>create_list_type()</code>.</p>
-<p><code>NULL</code> is not an <code>NA</code> — if the wrapped type already allows <code>NULL</code> (e.g.&nbsp;via <code>Optional</code>), <code>NULL</code> still passes <code>NonNA</code>.</p>
-<p><strong>Parameters:</strong> <code>type</code> — A <code>sicher_type</code> or <code>sicher_union</code>.</p>
-<p><strong>Example:</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>salary <span class="sc">%:%</span> <span class="fu">NonNA</span>(Numeric) <span class="sc">%&lt;-%</span> <span class="fu">c</span>(<span class="dv">1800</span>, <span class="dv">2300</span>, <span class="dv">4000</span>)</span>
-<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>salary <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1800</span>, <span class="cn">NA</span>, <span class="dv">4000</span>)   <span class="co"># Error: value contains NA(s)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-error">
-<pre><code>Error: Type error in 'salary': expected non_na&lt;numeric&gt; (no NA values), but value contains NA(s) (at position 2)</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compose with other modifiers</span></span>
-<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>label <span class="sc">%:%</span> <span class="fu">NonNA</span>(<span class="fu">Scalar</span>(String)) <span class="sc">%&lt;-%</span> <span class="st">"active"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<section id="sets-unions-and-custom-types" class="level2">
+<h2 class="anchored" data-anchor-id="sets-unions-and-custom-types">Sets, unions and custom types</h2>
+<p><a href="./guide/types.html#combining-types">Combining types</a></p>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td><code>Enum(...)</code></td>
+<td>One of a fixed set of values</td>
+</tr>
+<tr class="even">
+<td><code>Literal(...)</code></td>
+<td>Exactly this value</td>
+</tr>
+<tr class="odd">
+<td><code>A \| B</code></td>
+<td>Either type</td>
+</tr>
+<tr class="even">
+<td><code>A &amp; B</code></td>
+<td>Both types</td>
+</tr>
+<tr class="odd">
+<td><code>create_type(name, checker)</code></td>
+<td>A type from any test</td>
+</tr>
+</tbody>
+</table>
 </section>
-<section id="betweenmin-max" class="level3">
-<h3 class="anchored" data-anchor-id="betweenmin-max"><code>Between(min, max)</code></h3>
-<p>Creates a type that accepts numeric values within the closed interval <code>[min, max]</code>. All elements of a vector must satisfy the bounds; <code>NA</code> values are always rejected.</p>
-<p><strong>Parameters:</strong> - <code>min</code> — Single non-NA numeric scalar lower bound (inclusive). - <code>max</code> — Single non-NA numeric scalar upper bound (inclusive).</p>
-<p>Accepts integer storage since <code>is.numeric(1L)</code> is <code>TRUE</code> in R.</p>
-<p><strong>Example:</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>age   <span class="sc">%:%</span> <span class="fu">Between</span>(<span class="dv">0</span>, <span class="dv">150</span>)   <span class="sc">%&lt;-%</span> <span class="dv">30</span></span>
-<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>score <span class="sc">%:%</span> <span class="fu">Between</span>(<span class="fl">0.0</span>, <span class="fl">1.0</span>) <span class="sc">%&lt;-%</span> <span class="fl">0.95</span></span>
-<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>score <span class="ot">&lt;-</span> <span class="fl">1.5</span>   <span class="co"># Error: 1.5 is outside [0, 1]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-error">
-<pre><code>Error: Type error in 'score': expected between[0, 1], but value [1.5] is outside [0, 1]</code></pre>
-</div>
-</div>
+<section id="lists-and-data-frames" class="level2">
+<h2 class="anchored" data-anchor-id="lists-and-data-frames">Lists and data frames</h2>
+<p><a href="./guide/lists-and-data-frames.html">Lists and data frames</a></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><code>create_list_type(spec, extra, alias)</code></td>
+<td>A list with these fields</td>
+</tr>
+<tr class="even">
+<td><code>create_dataframe_type(spec, extra, alias)</code></td>
+<td>A data frame with these columns</td>
+</tr>
+<tr class="odd">
+<td><code>ListOf(T)</code></td>
+<td>A list whose elements are all <code>T</code></td>
+</tr>
+<tr class="even">
+<td><code>extend(T, fields)</code></td>
+<td>Add fields to a type</td>
+</tr>
+<tr class="odd">
+<td><code>Pick()</code>, <code>Omit()</code></td>
+<td>Keep or drop fields</td>
+</tr>
+<tr class="even">
+<td><code>Partial()</code>, <code>Required()</code></td>
+<td>Make every field optional or required</td>
+</tr>
+<tr class="odd">
+<td><code>KeyOf(T)</code></td>
+<td>The field names, as an <code>Enum()</code></td>
+</tr>
+</tbody>
+</table>
 </section>
-<section id="matchespattern" class="level3">
-<h3 class="anchored" data-anchor-id="matchespattern"><code>Matches(pattern)</code></h3>
-<p>Creates a type that accepts only character vectors whose every element matches the given Perl-compatible regular expression. The regex is compiled eagerly at construction time. An empty <code>character(0)</code> passes vacuously; pair with <code>NonEmpty()</code> to also require at least one element.</p>
-<p><strong>Parameters:</strong> <code>pattern</code> — A single non-NA character string (PCRE regex).</p>
-<p><strong>Example:</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>email <span class="sc">%:%</span> <span class="fu">Matches</span>(<span class="st">"^[^@]+@[^@]+</span><span class="sc">\\</span><span class="st">.[^@]+$"</span>) <span class="sc">%&lt;-%</span> <span class="st">"user@example.com"</span></span>
-<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>email <span class="ot">&lt;-</span> <span class="st">"not-an-email"</span>   <span class="co"># Error: does not match pattern</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-error">
-<pre><code>Error: Type error in 'email': expected matches("^[^@]+@[^@]+\.[^@]+$"), but value ["not-an-email"] does not match the pattern</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Combine with NonEmpty</span></span>
-<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>tags <span class="sc">%:%</span> <span class="fu">NonEmpty</span>(<span class="fu">Matches</span>(<span class="st">"^[a-z]+$"</span>)) <span class="sc">%&lt;-%</span> <span class="fu">c</span>(<span class="st">"foo"</span>, <span class="st">"bar"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<section id="more-type-shapes" class="level2">
+<h2 class="anchored" data-anchor-id="more-type-shapes">More type shapes</h2>
+<p><a href="./guide/more-types.html">More type shapes</a></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><code>Tuple(...)</code></td>
+<td>A list with a type per position</td>
+</tr>
+<tr class="even">
+<td><code>Record(keys, values)</code></td>
+<td>A named list with any names</td>
+</tr>
+<tr class="odd">
+<td><code>DiscriminatedUnion(key, ...)</code></td>
+<td>A union chosen by a tag field</td>
+</tr>
+<tr class="even">
+<td><code>match_type(type, ..., .default)</code></td>
+<td>A function with a handler per case, checked for missing cases</td>
+</tr>
+<tr class="odd">
+<td><code>Lazy(fn)</code></td>
+<td>A type that refers to itself</td>
+</tr>
+<tr class="even">
+<td><code>Brand(T, brand)</code>, <code>brand(value, type)</code></td>
+<td>Types that only accept marked values</td>
+</tr>
+</tbody>
+</table>
 </section>
-<section id="nonemptytype" class="level3">
-<h3 class="anchored" data-anchor-id="nonemptytype"><code>NonEmpty(type)</code></h3>
-<p>Creates a type that rejects zero-length values after validating the underlying type. For data frames, emptiness is defined as <code>nrow == 0</code>; for all other objects it is <code>length == 0</code>.</p>
-<p><strong>Parameters:</strong> <code>type</code> — A <code>sicher_type</code> or <code>sicher_union</code>.</p>
-<p><strong>Example:</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>tags  <span class="sc">%:%</span> <span class="fu">NonEmpty</span>(String)  <span class="sc">%&lt;-%</span> <span class="fu">c</span>(<span class="st">"r"</span>, <span class="st">"types"</span>)</span>
-<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>items <span class="sc">%:%</span> <span class="fu">NonEmpty</span>(List)    <span class="sc">%&lt;-%</span> <span class="fu">list</span>(<span class="dv">1</span>, <span class="dv">2</span>)</span>
-<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>tags  <span class="ot">&lt;-</span> <span class="fu">character</span>(<span class="dv">0</span>)   <span class="co"># Error: length &gt; 0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-error">
-<pre><code>Error: Type error in 'tags': expected non_empty&lt;string&gt; (length &gt; 0), but got an empty value</code></pre>
-</div>
-</div>
+<section id="cleaning-values" class="level2">
+<h2 class="anchored" data-anchor-id="cleaning-values">Cleaning values</h2>
+<p><a href="./guide/validation.html#cleaning-values-on-the-way-in">Cleaning values on the way in</a></p>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td><code>Default(T, value)</code></td>
+<td>Replace <code>NULL</code> or a missing field</td>
+</tr>
+<tr class="even">
+<td><code>Coerce(T)</code></td>
+<td>Convert with <code>as.*()</code> first</td>
+</tr>
+<tr class="odd">
+<td><code>Transform(T, fn, output)</code></td>
+<td>Check, then convert with <code>fn</code></td>
+</tr>
+<tr class="even">
+<td><code>Pipe(...)</code></td>
+<td>Chain types</td>
+</tr>
+</tbody>
+</table>
 </section>
-<section id="nullabletype" class="level3">
-<h3 class="anchored" data-anchor-id="nullabletype"><code>Nullable(type)</code></h3>
-<p>Allows <code>NULL</code>, but inside list and data frame types the field must be present (unlike <code>Optional()</code>, which lets the field be left out).</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>MaybeBio <span class="ot">&lt;-</span> <span class="fu">Nullable</span>(String)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<section id="checking-values" class="level2">
+<h2 class="anchored" data-anchor-id="checking-values">Checking values</h2>
+<p><a href="./guide/validation.html">Validating data</a></p>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td><code>is_type(x, T)</code></td>
+<td><code>TRUE</code> or <code>FALSE</code></td>
+</tr>
+<tr class="even">
+<td><code>check_type(x, T)</code></td>
+<td><code>TRUE</code>, or an error</td>
+</tr>
+<tr class="odd">
+<td><code>parse_as(x, T)</code></td>
+<td>The cleaned value, or an error</td>
+</tr>
+<tr class="even">
+<td><code>safe_parse(x, T)</code></td>
+<td><code>success</code>, <code>data</code> and <code>issues</code>, never an error</td>
+</tr>
+<tr class="odd">
+<td><code>field_errors(x)</code></td>
+<td>Messages grouped by field</td>
+</tr>
+<tr class="even">
+<td><code>problem_json(x, status)</code></td>
+<td>An RFC 9457 error body for an API</td>
+</tr>
+</tbody>
+</table>
 </section>
-<section id="minlengthtype-n-maxlengthtype-n" class="level3">
-<h3 class="anchored" data-anchor-id="minlengthtype-n-maxlengthtype-n"><code>MinLength(type, n)</code>, <code>MaxLength(type, n)</code></h3>
-<p>Require at least / at most <code>n</code> elements (<code>nrow()</code> for data frames).</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a>Top3 <span class="ot">&lt;-</span> <span class="fu">MaxLength</span>(Numeric, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<section id="json-and-settings" class="level2">
+<h2 class="anchored" data-anchor-id="json-and-settings">JSON and settings</h2>
+<p><a href="./guide/json-and-apis.html">JSON and APIs</a></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><code>validate_json(json, T)</code></td>
+<td>Parse JSON and check it</td>
+</tr>
+<tr class="even">
+<td><code>to_json(x, T)</code>, <code>dump_as(x, T)</code></td>
+<td>Check and write, as JSON or as an R list</td>
+</tr>
+<tr class="odd">
+<td><code>to_json_schema(T)</code></td>
+<td>Export a type as JSON Schema</td>
+</tr>
+<tr class="even">
+<td><code>Alias(T, name)</code></td>
+<td>Read and write a field under another name</td>
+</tr>
+<tr class="odd">
+<td><code>Describe(T, description, examples)</code></td>
+<td>Document a type for JSON Schema</td>
+</tr>
+<tr class="even">
+<td><code>parse_env(T, prefix)</code></td>
+<td>Read settings from environment variables</td>
+</tr>
+</tbody>
+</table>
 </section>
-<section id="uniquetype" class="level3">
-<h3 class="anchored" data-anchor-id="uniquetype"><code>Unique(type)</code></h3>
-<p>Rejects duplicated elements (duplicated rows for data frames).</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>Ids <span class="ot">&lt;-</span> <span class="fu">Unique</span>(Integer)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<section id="options" class="level2">
+<h2 class="anchored" data-anchor-id="options">Options</h2>
+<p><a href="./get-started.html#turning-checks-off">Turning checks off</a></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><code>options(sicher.mode = "on")</code></td>
+<td>Wrong values are errors (default)</td>
+</tr>
+<tr class="even">
+<td><code>options(sicher.mode = "warn")</code></td>
+<td>Wrong values are warnings, and are kept</td>
+</tr>
+<tr class="odd">
+<td><code>options(sicher.mode = "off")</code></td>
+<td>No checks</td>
+</tr>
+</tbody>
+</table>
 </section>
-<section id="refinetype-predicate-message-null-name-null" class="level3">
-<h3 class="anchored" data-anchor-id="refinetype-predicate-message-null-name-null"><code>Refine(type, predicate, message = NULL, name = NULL)</code></h3>
-<p>Checks <code>type</code>, then runs <code>predicate</code> on the value; <code>message</code> is used when it does not return <code>TRUE</code>.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>Even <span class="ot">&lt;-</span> <span class="fu">Refine</span>(Integer, <span class="cf">function</span>(x) <span class="fu">all</span>(x <span class="sc">%%</span> <span class="dv">2</span>L <span class="sc">==</span> <span class="dv">0</span>L), <span class="st">"must be even"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="checktype-fn" class="level3">
-<h3 class="anchored" data-anchor-id="checktype-fn"><code>Check(type, fn)</code></h3>
-<p>Checks <code>type</code>, then runs <code>fn(value, ctx)</code>. The rule reports problems with <code>ctx$issue(message, path = NULL)</code>, each at the field it names, so rules across fields point at the right input.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>Range <span class="ot">&lt;-</span> <span class="fu">Check</span>(</span>
-<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">create_list_type</span>(<span class="fu">list</span>(<span class="at">min =</span> Numeric, <span class="at">max =</span> Numeric)),</span>
-<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">function</span>(x, ctx) <span class="cf">if</span> (x<span class="sc">$</span>max <span class="sc">&lt;</span> x<span class="sc">$</span>min) ctx<span class="sc">$</span><span class="fu">issue</span>(<span class="st">"must not be below min"</span>, <span class="at">path =</span> <span class="st">"max"</span>)</span>
-<span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb60-5"><a href="#cb60-5" aria-hidden="true" tabindex="-1"></a><span class="fu">safe_parse</span>(<span class="fu">list</span>(<span class="at">min =</span> <span class="dv">5</span>, <span class="at">max =</span> <span class="dv">1</span>), Range)<span class="sc">$</span>issues<span class="sc">$</span>path</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] "max"</code></pre>
-</div>
-</div>
-</section>
-<section id="transformtype-fn-output-null-and-pipe..." class="level3">
-<h3 class="anchored" data-anchor-id="transformtype-fn-output-null-and-pipe..."><code>Transform(type, fn, output = NULL)</code> and <code>Pipe(...)</code></h3>
-<p><code>Transform()</code> checks <code>type</code>, converts the value with <code>fn</code> and, if given, checks the result against <code>output</code>. <code>Pipe()</code> chains types, passing each parsed value to the next and stopping at the first that fails. JSON Schema describes the input side.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>Trimmed <span class="ot">&lt;-</span> <span class="fu">Transform</span>(String, trimws)</span>
-<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a>Share <span class="ot">&lt;-</span> <span class="fu">Pipe</span>(<span class="fu">Coerce</span>(Numeric), <span class="fu">Transform</span>(Numeric, <span class="cf">function</span>(x) x <span class="sc">/</span> <span class="dv">100</span>), <span class="fu">Between</span>(<span class="dv">0</span>, <span class="dv">1</span>))</span>
-<span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a><span class="fu">parse_as</span>(<span class="st">"42"</span>, Share)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.42</code></pre>
-</div>
-</div>
-</section>
-<section id="defaulttype-value" class="level3">
-<h3 class="anchored" data-anchor-id="defaulttype-value"><code>Default(type, value)</code></h3>
-<p>Replaces <code>NULL</code> with <code>value</code>. Inside list types, a missing field with a default is filled in.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>Port <span class="ot">&lt;-</span> <span class="fu">Default</span>(Numeric, <span class="dv">8080</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="coercetype-using-null" class="level3">
-<h3 class="anchored" data-anchor-id="coercetype-using-null"><code>Coerce(type, using = NULL)</code></h3>
-<p>Converts values before checking them (<code>as.numeric()</code>, <code>as.integer()</code>, <code>as.character()</code>, <code>as.logical()</code>, <code>as.Date()</code>, <code>as.POSIXct()</code>, <code>factor()</code>, or the <code>using</code> function). Conversions that would introduce <code>NA</code> are reported as errors.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a>NumberFromText <span class="ot">&lt;-</span> <span class="fu">Coerce</span>(Numeric)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="aliastype-alias" class="level3">
-<h3 class="anchored" data-anchor-id="aliastype-alias"><code>Alias(type, alias)</code></h3>
-<p>Gives a list field or data frame column an external name. The value is read from <code>alias</code> (or from the R name when <code>alias</code> is absent) and stored under the R name; errors, <code>dump_as()</code>, <code>to_json()</code> and <code>to_json_schema()</code> use the alias. Outside list and data frame types it has no effect.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a>Customer <span class="ot">&lt;-</span> <span class="fu">create_list_type</span>(<span class="fu">list</span>(<span class="at">customer_id =</span> <span class="fu">Alias</span>(<span class="fu">Scalar</span>(Integer), <span class="st">"id"</span>)))</span>
-<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a><span class="fu">parse_as</span>(<span class="fu">list</span>(<span class="at">id =</span> <span class="dv">5</span>L), Customer)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>$customer_id
-[1] 5</code></pre>
-</div>
-</div>
-</section>
-<section id="describetype-description-null-title-null-examples-null" class="level3">
-<h3 class="anchored" data-anchor-id="describetype-description-null-title-null-examples-null"><code>Describe(type, description = NULL, title = NULL, examples = NULL)</code></h3>
-<p>Attaches a description, a title and examples to a type without changing how it checks values. <code>to_json_schema()</code> writes them as the <code>description</code>, <code>title</code> and <code>examples</code> keywords. <code>examples</code> is a list (or an atomic vector) of values that must each satisfy <code>type</code>.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a>City <span class="ot">&lt;-</span> <span class="fu">Describe</span>(<span class="fu">Scalar</span>(String), <span class="st">"City name"</span>, <span class="at">examples =</span> <span class="fu">c</span>(<span class="st">"Paris"</span>, <span class="st">"Oslo"</span>))</span>
-<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>City</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>&lt;type: scalar&lt;string&gt; &gt;
-  description: City name </code></pre>
-</div>
-</div>
-</section>
-</section>
-<section id="validation" class="level2">
-<h2 class="anchored" data-anchor-id="validation">Validation</h2>
-<section id="check_typevalue-type-context-null" class="level3">
-<h3 class="anchored" data-anchor-id="check_typevalue-type-context-null"><code>check_type(value, type, context = NULL)</code></h3>
-<p>Returns <code>TRUE</code> or throws a <code>sicher_type_error</code> condition. Its <code>issues</code> element lists every problem with its path.</p>
-</section>
-<section id="is_typevalue-type" class="level3">
-<h3 class="anchored" data-anchor-id="is_typevalue-type"><code>is_type(value, type)</code></h3>
-<p>Returns <code>TRUE</code> or <code>FALSE</code>, never throws for invalid data.</p>
-</section>
-<section id="parse_asvalue-type-context-null-and-safe_parsevalue-type-context-null" class="level3">
-<h3 class="anchored" data-anchor-id="parse_asvalue-type-context-null-and-safe_parsevalue-type-context-null"><code>parse_as(value, type, context = NULL)</code> and <code>safe_parse(value, type, context = NULL)</code></h3>
-<p><code>parse_as()</code> returns the parsed value (after <code>Default()</code>, <code>Coerce()</code>, <code>extra = "drop"</code> and <code>FunctionOf()</code> transforms) or throws. <code>safe_parse()</code> returns a list with <code>success</code>, <code>data</code>, <code>issues</code> (a data frame with <code>path</code>, <code>message</code>, <code>expected</code>, <code>got</code>, <code>code</code>) and <code>error</code>.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="fu">safe_parse</span>(<span class="fu">list</span>(<span class="at">a =</span> <span class="st">"x"</span>), <span class="fu">create_list_type</span>(<span class="fu">list</span>(<span class="at">a =</span> Numeric)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>&lt;parse result: 1 issue&gt;
-  * a: Expected numeric, got string</code></pre>
-</div>
-</div>
-</section>
-<section id="validate_jsonjson-type-safe-false-..." class="level3">
-<h3 class="anchored" data-anchor-id="validate_jsonjson-type-safe-false-..."><code>validate_json(json, type, safe = FALSE, ...)</code></h3>
-<p>Parses JSON with <code>jsonlite::fromJSON()</code> and checks the result. Requires the jsonlite package.</p>
-</section>
-<section id="to_json_schematype-json-false" class="level3">
-<h3 class="anchored" data-anchor-id="to_json_schematype-json-false"><code>to_json_schema(type, json = FALSE)</code></h3>
-<p>Converts a type to a JSON Schema (draft 2020-12) list, or a JSON string with <code>json = TRUE</code>. Properties are named by their aliases, and <code>Describe()</code> adds <code>description</code>, <code>title</code> and <code>examples</code>.</p>
-</section>
-<section id="dump_asvalue-type-by_alias-true-exclude_null-false" class="level3">
-<h3 class="anchored" data-anchor-id="dump_asvalue-type-by_alias-true-exclude_null-false"><code>dump_as(value, type, by_alias = TRUE, exclude_null = FALSE)</code></h3>
-<p>The reverse of <code>parse_as()</code>. Checks <code>value</code> against <code>type</code> (throwing a <code>sicher_type_error</code> if it does not match), then renames list fields and data frame columns to their aliases, leaves out <code>NULL</code> fields when <code>exclude_null = TRUE</code> and removes brands. With <code>by_alias = FALSE</code> the R names are kept.</p>
-</section>
-<section id="to_jsonvalue-type-by_alias-true-exclude_null-false-pretty-false-..." class="level3">
-<h3 class="anchored" data-anchor-id="to_jsonvalue-type-by_alias-true-exclude_null-false-pretty-false-..."><code>to_json(value, type, by_alias = TRUE, exclude_null = FALSE, pretty = FALSE, ...)</code></h3>
-<p>The reverse of <code>validate_json()</code>: <code>dump_as()</code> followed by <code>jsonlite::toJSON()</code>. <code>Scalar()</code> values become JSON scalars and other vectors become arrays, <code>NULL</code> and <code>NA</code> become <code>null</code>, and dates and date-times are written in ISO 8601 format. <code>...</code> is passed to <code>jsonlite::toJSON()</code>. Requires the jsonlite package.</p>
-</section>
-<section id="parse_envtype-prefix-env-sys.getenv-case_sensitive-false" class="level3">
-<h3 class="anchored" data-anchor-id="parse_envtype-prefix-env-sys.getenv-case_sensitive-false"><code>parse_env(type, prefix = "", env = Sys.getenv(), case_sensitive = FALSE)</code></h3>
-<p>Reads one environment variable per field of a list type and returns the settings as a named list. The variable for a field is <code>prefix</code> plus the field name in upper case (<code>APP_</code> + <code>db_url</code> = <code>APP_DB_URL</code>), or the field’s <code>Alias()</code> without the prefix. Names match case-insensitively unless <code>case_sensitive = TRUE</code>. Values are converted to the field’s type (whole numbers, numbers, logicals such as <code>yes</code>/<code>no</code>/<code>on</code>/<code>off</code>/<code>1</code>/<code>0</code>, dates, date-times, JSON arrays and objects, or the <code>Coerce()</code> conversion). Unset and empty variables use the field’s <code>Default()</code> or are left out when <code>Optional()</code>; every problem is reported at once with the variable name. <code>Refine()</code> rules on the whole list type are checked too. Use <code>env</code> to pass variables explicitly, and <code>readRenviron(".env")</code> to load a <code>.env</code> file first.</p>
-</section>
-<section id="field_errorsx-and-problem_jsonx-status-400l-title-invalid-request-type-aboutblank-instance-null" class="level3">
-<h3 class="anchored" data-anchor-id="field_errorsx-and-problem_jsonx-status-400l-title-invalid-request-type-aboutblank-instance-null"><code>field_errors(x)</code> and <code>problem_json(x, status = 400L, title = "Invalid request", type = "about:blank", instance = NULL)</code></h3>
-<p>Both take a <code>safe_parse()</code> result or a caught <code>sicher_type_error</code>. <code>field_errors()</code> returns a named list of messages per path, for showing errors next to form inputs. <code>problem_json()</code> returns an RFC 9457 “problem details” list (<code>type</code>, <code>title</code>, <code>status</code>, <code>detail</code>, <code>errors</code>) for HTTP error responses; each error has a <code>path</code>, a JSON <code>pointer</code>, a <code>message</code> and a <code>code</code>.</p>
-</section>
-<section id="type_ofx-and-untypex" class="level3">
-<h3 class="anchored" data-anchor-id="type_ofx-and-untypex"><code>type_of(x)</code> and <code>untype(x)</code></h3>
-<p><code>type_of()</code> returns the declared type of a typed variable (or <code>NULL</code>); <code>untype()</code> turns a typed variable back into a regular one, or removes it if it was declared without a value.</p>
-</section>
-</section>
-<section id="operators" class="level2">
-<h2 class="anchored" data-anchor-id="operators">Operators</h2>
-<section id="section" class="level3">
-<h3 class="anchored" data-anchor-id="section"><code>%:%</code></h3>
-<p>Type annotation operator. Declares the type of a variable: follow it with <code>%&lt;-%</code> to assign a value in the same statement, or assign later with <code>&lt;-</code>.</p>
-<p><strong>Usage:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb72"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a>variable <span class="sc">%:%</span> Type</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>Example:</strong></p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a>total <span class="sc">%:%</span> Numeric</span>
-<span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb73-3"><a href="#cb73-3" aria-hidden="true" tabindex="-1"></a>total <span class="ot">&lt;-</span> <span class="dv">10</span></span>
-<span id="cb73-4"><a href="#cb73-4" aria-hidden="true" tabindex="-1"></a>total <span class="ot">&lt;-</span> <span class="st">"ten"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-error">
-<pre><code>Error: Type error in 'total': Expected numeric, got string
-Received: ten</code></pre>
-</div>
-</div>
-<ul>
-<li>Reading the variable before it has a value is an error.</li>
-<li>If the variable already has a value, the value is checked and kept.</li>
-<li><code>Readonly()</code> variables accept one assignment.</li>
-<li>Unions need parentheses: <code>id %:% (Integer | String)</code>.</li>
-</ul>
-</section>
-<section id="section-1" class="level3">
-<h3 class="anchored" data-anchor-id="section-1"><code>%&lt;-%</code></h3>
-<p>Typed assignment operator.</p>
-<p><strong>Usage:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb75"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a>variable <span class="sc">%:%</span> Type <span class="sc">%&lt;-%</span> value</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="section-2" class="level3">
-<h3 class="anchored" data-anchor-id="section-2"><code>|</code></h3>
-<p>Union operator for combining types.</p>
-<p><strong>Example:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb76"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a>StringOrNumber <span class="ot">&lt;-</span> (String <span class="sc">|</span> Numeric)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="section-3" class="level3">
-<h3 class="anchored" data-anchor-id="section-3"><code>&amp;</code></h3>
-<p>Intersection operator. Two list (or data frame) types are merged into one with the fields of both; any other combination must satisfy both types.</p>
-<p><strong>Example:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb77"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a>Percent <span class="ot">&lt;-</span> Numeric <span class="sc">&amp;</span> <span class="fu">Between</span>(<span class="dv">0</span>, <span class="dv">100</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="size" class="level3">
-<h3 class="anchored" data-anchor-id="size"><code>[size]</code></h3>
-<p>Size constraint operator.</p>
-<p><strong>Example:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb78"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a>ThreeNumbers <span class="ot">&lt;-</span> Numeric[<span class="dv">3</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-</section>
-<section id="built-in-types" class="level2">
-<h2 class="anchored" data-anchor-id="built-in-types">Built-in Types</h2>
-<section id="primitive-types" class="level3">
-<h3 class="anchored" data-anchor-id="primitive-types">Primitive Types</h3>
-<ul>
-<li><code>Integer</code>: Integer vectors</li>
-<li><code>Double</code>: Double-precision numeric vectors</li>
-<li><code>Numeric</code>: Any numeric vectors</li>
-<li><code>String</code>: Character vectors</li>
-<li><code>Bool</code>: Logical vectors</li>
-<li><code>List</code>: List objects</li>
-<li><code>Any</code>: Accepts any value</li>
-<li><code>Null</code>: Only NULL values</li>
-<li><code>Function</code>: Function objects</li>
-<li><code>DataFrame</code>: Data frame objects</li>
-<li><code>Date</code>: <code>Date</code> vectors</li>
-<li><code>DateTime</code>: <code>POSIXct</code> vectors</li>
-<li><code>Environment</code>: Environments</li>
-<li><code>Positive</code>: Numeric values <code>&gt; 0</code> (no <code>NA</code>)</li>
-<li><code>NonNegative</code>: Numeric values <code>&gt;= 0</code> (no <code>NA</code>)</li>
-<li><code>Whole</code>: Numeric whole numbers, in integer or double storage</li>
-</ul>
-</section>
-</section>
-<section id="error-handling" class="level2">
-<h2 class="anchored" data-anchor-id="error-handling">Error Handling</h2>
-<p>Type errors provide detailed context:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a>x <span class="sc">%:%</span> Numeric <span class="sc">%&lt;-%</span> <span class="st">"text"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-error">
-<pre><code>Error: Type error in 'x': Expected numeric, got string
-Received: text</code></pre>
-</div>
-</div>
-<p>Error messages include: - Expected type - Actual type - Location, such as <code>todos[[2]]$title</code> - Value preview (for debugging) - Positions of the failing elements of a vector, or rows of a data frame - A suggestion for misspelled field names, enum values and union tags</p>
-<p>When several things are wrong, every problem is reported:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a>Point <span class="ot">&lt;-</span> <span class="fu">create_list_type</span>(<span class="fu">list</span>(<span class="at">x =</span> Numeric, <span class="at">y =</span> Numeric))</span>
-<span id="cb81-2"><a href="#cb81-2" aria-hidden="true" tabindex="-1"></a>pt <span class="sc">%:%</span> Point <span class="sc">%&lt;-%</span> <span class="fu">list</span>(<span class="at">x =</span> <span class="st">"a"</span>, <span class="at">y =</span> <span class="st">"b"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-error">
-<pre><code>Error: 2 type errors found:
-  * Type error in 'pt$x': Expected numeric, got string
-  * Type error in 'pt$y': Expected numeric, got string</code></pre>
-</div>
-</div>
-<p>The condition has class <code>sicher_type_error</code> and carries the individual problems in <code>e$issues</code>:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a>err <span class="ot">&lt;-</span> <span class="fu">tryCatch</span>(<span class="fu">check_type</span>(<span class="st">"a"</span>, Numeric), <span class="at">sicher_type_error =</span> <span class="cf">function</span>(e) e)</span>
-<span id="cb83-2"><a href="#cb83-2" aria-hidden="true" tabindex="-1"></a>err<span class="sc">$</span>issues[[<span class="dv">1</span>]]<span class="sc">$</span>expected</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] "numeric"</code></pre>
-</div>
-</div>
-<p>Set <code>options(sicher.mode = "warn")</code> to report violations as warnings instead.</p>
-</section>
-<section id="global-options" class="level2">
-<h2 class="anchored" data-anchor-id="global-options">Global Options</h2>
-<p>The behavior of <strong>sicher</strong> can be controlled globally using R’s <code>options()</code> mechanism. The <code>sicher.mode</code> option accepts three values: <code>"on"</code> (default, violations are errors), <code>"warn"</code> (violations are warnings and the assigned value is kept) and <code>"off"</code> (no checking at all).</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb85"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a>my_var_x <span class="sc">%:%</span> Numeric <span class="sc">%&lt;-%</span> <span class="dv">10</span>   <span class="co"># validated and bound with type enforcement</span></span>
-<span id="cb85-2"><a href="#cb85-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb85-3"><a href="#cb85-3" aria-hidden="true" tabindex="-1"></a>my_var_x <span class="ot">&lt;-</span> <span class="st">"string"</span> <span class="co"># trigger an error</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-error">
-<pre><code>Error: Type error in 'my_var_x': Expected numeric, got string
-Received: string</code></pre>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb87"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb87-1"><a href="#cb87-1" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">sicher.mode =</span> <span class="st">"warn"</span>)</span>
-<span id="cb87-2"><a href="#cb87-2" aria-hidden="true" tabindex="-1"></a>my_var_w <span class="sc">%:%</span> Numeric <span class="sc">%&lt;-%</span> <span class="dv">10</span></span>
-<span id="cb87-3"><a href="#cb87-3" aria-hidden="true" tabindex="-1"></a>my_var_w <span class="ot">&lt;-</span> <span class="st">"string"</span> <span class="co"># a warning, and the value is kept</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning: Type error in 'my_var_w': Expected numeric, got string
-Received: string</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb89"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a>my_var_w</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] "string"</code></pre>
-</div>
-</div>
-<p><code>Readonly()</code> is still enforced in <code>"warn"</code> mode.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb91"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb91-1"><a href="#cb91-1" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">sicher.mode =</span> <span class="st">"off"</span>)</span>
-<span id="cb91-2"><a href="#cb91-2" aria-hidden="true" tabindex="-1"></a>my_var_y <span class="sc">%:%</span> Numeric <span class="sc">%&lt;-%</span> <span class="dv">10</span> </span>
-<span id="cb91-3"><a href="#cb91-3" aria-hidden="true" tabindex="-1"></a>my_var_y <span class="ot">&lt;-</span> <span class="st">"string"</span> <span class="co"># nothing happens</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>It can also be temporarily scoped:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb92"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb92-1"><a href="#cb92-1" aria-hidden="true" tabindex="-1"></a>withr<span class="sc">::</span><span class="fu">with_options</span>(</span>
-<span id="cb92-2"><a href="#cb92-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">sicher.mode =</span> <span class="st">"off"</span>),</span>
-<span id="cb92-3"><a href="#cb92-3" aria-hidden="true" tabindex="-1"></a>  {</span>
-<span id="cb92-4"><a href="#cb92-4" aria-hidden="true" tabindex="-1"></a>    my_var_y <span class="sc">%:%</span> Numeric <span class="sc">%&lt;-%</span> <span class="dv">10</span></span>
-<span id="cb92-5"><a href="#cb92-5" aria-hidden="true" tabindex="-1"></a>    my_var_y <span class="ot">&lt;-</span> <span class="st">"string"</span></span>
-<span id="cb92-6"><a href="#cb92-6" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb92-7"><a href="#cb92-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 
 
-</section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {
@@ -1040,7 +921,7 @@ Received: string</code></pre>
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/feddelegrand7\.github\.io\/sicher\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1054,6 +935,11 @@ Received: string</code></pre>
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
@@ -1367,9 +1253,48 @@ Received: string</code></pre>
     }
   });
   </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./guide/json-and-apis.html" class="pagination-link" aria-label="JSON and APIs">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">JSON and APIs</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
 </div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>sicher is released under the MIT license.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="https://CRAN.R-project.org/package=sicher">
+<p>CRAN</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://github.com/feddelegrand7/sicher">
+<p>GitHub</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://github.com/feddelegrand7/sicher/blob/main/NEWS.md">
+<p>News</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
 
 
 
 
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

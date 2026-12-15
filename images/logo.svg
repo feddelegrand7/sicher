@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eaf5ff"/>
+      <stop offset="1" stop-color="#bcdcf7"/>
+    </linearGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e59a5a"/>
+      <stop offset="1" stop-color="#cf7f3f"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd866"/>
+      <stop offset="1" stop-color="#f2b233"/>
+    </linearGradient>
+    <symbol id="star" viewBox="-10 -10 20 20">
+      <path d="M0 -10 C1.5 -2 2 -1.5 10 0 C2 1.5 1.5 2 0 10 C-1.5 2 -2 1.5 -10 0 C-2 -1.5 -1.5 -2 0 -10 Z" fill="#f7c331"/>
+    </symbol>
+  </defs>
+
+  <!-- hex badge, like an R package sticker -->
+  <path d="M256 18 L462 137 L462 375 L256 494 L50 375 L50 137 Z"
+        fill="url(#bg)" stroke="#2b4a6f" stroke-width="16" stroke-linejoin="round"/>
+
+  <use href="#star" x="78" y="178" width="34" height="34"/>
+  <use href="#star" x="406" y="226" width="38" height="38"/>
+  <use href="#star" x="414" y="318" width="24" height="24"/>
+  <use href="#star" x="96" y="250" width="20" height="20"/>
+
+  <g transform="translate(4 -14)">
+  <g stroke="#2b4a6f" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+    <!-- tail -->
+    <path d="M204 394 C152 398 108 384 82 352 C76 344 86 336 94 341 C124 358 166 348 212 322 Z" fill="url(#fur)"/>
+    <!-- body -->
+    <ellipse cx="258" cy="318" rx="84" ry="104" transform="rotate(-8 258 318)" fill="url(#fur)"/>
+    <!-- thigh -->
+    <ellipse cx="226" cy="386" rx="66" ry="50" transform="rotate(-24 226 386)" fill="url(#fur)"/>
+    <!-- foot -->
+    <path d="M204 420 C244 414 300 418 330 426 C344 430 342 446 328 446 L210 446 C194 446 190 424 204 420 Z" fill="#c87538"/>
+    <!-- arms (behind the shield) -->
+    <path d="M238 272 C228 284 224 294 226 304" fill="none" stroke-width="34"/>
+    <path d="M238 272 C228 284 224 294 226 304" fill="none" stroke="#dc8f4f" stroke-width="18"/>
+    <path d="M300 258 C330 262 356 278 370 304" fill="none" stroke-width="34"/>
+    <path d="M300 258 C330 262 356 278 370 304" fill="none" stroke="#dc8f4f" stroke-width="18"/>
+    <!-- shield -->
+    <path d="M298 254 C326 268 350 270 374 264 L374 322 C374 368 344 400 298 420 C252 400 222 368 222 322 L222 264 C246 270 270 268 298 254 Z"
+          fill="url(#gold)"/>
+    <path d="M298 274 C320 284 338 287 356 284 L356 324 C356 358 334 384 298 400" fill="none" stroke="#fff3c4" stroke-width="7" opacity="0.8"/>
+    <!-- paws over the shield's rim -->
+    <ellipse cx="226" cy="306" rx="17" ry="14" fill="#dc8f4f"/>
+    <ellipse cx="370" cy="300" rx="17" ry="14" fill="#dc8f4f"/>
+    <!-- ears -->
+    <ellipse cx="250" cy="118" rx="22" ry="48" transform="rotate(-22 250 118)" fill="url(#fur)"/>
+    <ellipse cx="292" cy="110" rx="22" ry="48" transform="rotate(6 292 110)" fill="url(#fur)"/>
+    <ellipse cx="292" cy="114" rx="9" ry="30" transform="rotate(6 292 114)" fill="#f4aaa3" stroke="none"/>
+    <!-- head and snout -->
+    <path d="M226 186 C226 146 256 128 292 132 C326 136 344 150 362 166 C386 170 404 186 404 204 C404 226 380 236 352 232 C330 244 300 246 274 238 C246 230 226 212 226 186 Z"
+          fill="url(#fur)"/>
+  </g>
+
+  <!-- face -->
+  <path d="M268 222 C292 236 330 236 352 226 C362 222 382 222 392 214 C396 230 376 238 352 236 C328 246 296 246 268 222 Z" fill="#f6d1a5"/>
+  <ellipse cx="398" cy="196" rx="12" ry="9" fill="#2b4a6f"/>
+  <ellipse cx="317" cy="180" rx="13" ry="15" fill="#2b4a6f"/>
+  <circle cx="322" cy="174" r="5" fill="#fff"/>
+  <circle cx="312" cy="188" r="2.4" fill="#fff"/>
+  <ellipse cx="300" cy="212" rx="14" ry="8" fill="#f39b95" opacity="0.75"/>
+  <path d="M370 216 C376 222 384 222 390 216" fill="none" stroke="#2b4a6f" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- the R -->
+  <text x="298" y="380" text-anchor="middle" font-family="Arial Black, Helvetica Neue, Arial, sans-serif"
+        font-weight="900" font-size="118" fill="#2166b5" stroke="#2b4a6f" stroke-width="4" paint-order="stroke">R</text>
+  </g>
+</svg>

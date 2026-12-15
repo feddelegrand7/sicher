@@ -1,0 +1,83 @@
+---
+title: "More type shapes"
+subtitle: "Tuples, records, tagged unions, recursive and branded types, and matching on a type."
+---
+
+```{r}
+#| include: false
+library(sicher)
+```
+
+You won't need these every day. Each is a short answer to one kind of data.
+
+## Tuples and records
+
+`Tuple()` checks each position of an unnamed list. `Record()` checks a named list whose names are not known in advance:
+
+```{r}
+#| error: true
+point %:% Tuple(Numeric, Numeric) %<-% list(1.5, 2)
+point <- list(1.5, "2")
+
+scores %:% Record(String, Numeric) %<-% list(ada = 90, alan = 85)
+scores$grace <- "A"
+```
+
+## Tagged unions
+
+When a value can take several shapes, a field such as `kind` often says which one. `DiscriminatedUnion()` reads that field and checks the value against the matching type, so errors point at the right field:
+
+```{r}
+#| error: true
+Circle <- create_list_type(list(radius = Numeric))
+Square <- create_list_type(list(side = Numeric))
+Shape  <- DiscriminatedUnion("kind", circle = Circle, square = Square)
+
+shape %:% Shape %<-% list(kind = "circle", radius = 2)
+shape <- list(kind = "square", radius = 3)
+```
+
+## Matching on a type
+
+`match_type()` builds a function with one handler per case. A missing case is an error when you create the function, not on the rare call that reaches it:
+
+```{r}
+#| error: true
+area <- match_type(Shape,
+  circle = function(s) pi * s$radius^2,
+  square = function(s) s$side^2
+)
+area(list(kind = "square", side = 3))
+
+match_type(Shape, circle = function(s) pi * s$radius^2)
+```
+
+The cases can also be the values of an `Enum()` or `Literal()`, the levels of a `Factor()`, or the members of a union. `.default` handles every case without its own handler.
+
+## Recursive types
+
+`Lazy()` lets a type refer to itself, for trees and nested comments:
+
+```{r}
+Tree <- create_list_type(list(
+  value    = Numeric,
+  children = ListOf(Lazy(function() Tree, name = "Tree"))
+))
+
+tree %:% Tree %<-% list(value = 1, children = list(
+  list(value = 2, children = list())
+))
+```
+
+## Branded types
+
+Two IDs can both be strings and still not be interchangeable. `Brand()` makes a type that only accepts values marked with `brand()`:
+
+```{r}
+#| error: true
+UserId  <- Brand(Scalar(String), "UserId")
+OrderId <- Brand(Scalar(String), "OrderId")
+
+current_user %:% UserId %<-% brand("u-123", UserId)
+current_user <- brand("o-789", OrderId)
+```

@@ -1,0 +1,192 @@
+---
+title: "Types and modifiers"
+subtitle: "The building blocks: basic types, the rules you can add to them, and how to combine them."
+aliases:
+  - ../features.html
+---
+
+```{r}
+#| include: false
+library(sicher)
+```
+
+## Basic types
+
+| Type | Accepts | Type | Accepts |
+|----|----|----|----|
+| `Integer` | integers (`1L`) | `List` | lists |
+| `Double` | doubles (`1.5`) | `DataFrame` | data frames |
+| `Numeric` | integers or doubles | `Function` | functions |
+| `String` | character vectors | `Environment` | environments |
+| `Bool` | logical vectors | `Date`, `DateTime` | `Date`, `POSIXct` |
+| `Any` | anything | `Null` | `NULL` |
+
+Three more check numbers: `Positive` (`> 0`), `NonNegative` (`>= 0`) and `Whole` (`3` or `3L`, but not `3.5`). None of them accepts `NA`.
+
+A few types take arguments:
+
+```{r}
+#| error: true
+size  %:% Factor(c("S", "M", "L")) %<-% factor("M", levels = c("S", "M", "L"))
+grid  %:% MatrixOf(Numeric, nrow = 2) %<-% diag(2)
+model %:% InstanceOf("lm") %<-% lm(mpg ~ wt, data = mtcars)
+
+model <- "not a model"
+```
+
+Types check whole vectors: `Numeric` accepts `c(1, 2, 3)`. To fix the length, add `[n]` or use `Scalar()`:
+
+```{r}
+#| error: true
+rgb %:% Numeric[3] %<-% c(255, 128, 0)
+rgb <- c(255, 128)
+```
+
+## Modifiers
+
+A modifier takes a type and adds a rule. They nest, so `NonNA(Scalar(String))` is one string that is not `NA`.
+
+::: panel-tabset
+### Presence
+
+| Modifier | Rule |
+|----|----|
+| `Scalar(T)` | exactly one value |
+| `Optional(T)` | `T` or `NULL`; a list field may be left out |
+| `Nullable(T)` | a list field must be there, but may be `NULL` |
+| `Readonly(T)` | the variable can't be reassigned |
+| `NonNA(T)` | no `NA` values |
+| `NonEmpty(T)` | at least one element (one row for a data frame) |
+
+```{r}
+#| error: true
+nickname %:% Optional(String) %<-% NULL
+nickname <- "Ada"
+
+LIMIT %:% Readonly(Integer) %<-% 100L
+LIMIT <- 200L
+```
+
+### Numbers
+
+| Modifier | Rule |
+|----|----|
+| `Between(min, max)` | every value in `[min, max]`; no `NA` |
+| `Positive`, `NonNegative`, `Whole` | see [basic types](#basic-types) |
+
+```{r}
+#| error: true
+ratio %:% Between(0, 1) %<-% c(0.2, 0.9)
+ratio <- c(0.2, 1.4)
+```
+
+### Text
+
+| Modifier | Rule |
+|----|----|
+| `Matches(pattern)` | every string matches a regular expression |
+
+```{r}
+#| error: true
+code %:% Matches("^[A-Z]{3}$") %<-% c("EUR", "USD")
+code <- c("EUR", "usd")
+```
+
+### Size
+
+| Modifier | Rule |
+|----|----|
+| `T[n]` | exactly `n` elements |
+| `MinLength(T, n)`, `MaxLength(T, n)` | at least / at most `n` elements |
+| `Unique(T)` | no duplicated values |
+
+```{r}
+#| error: true
+top3 %:% MaxLength(Numeric, 3) %<-% c(9, 8, 7)
+ids  %:% Unique(Integer)       %<-% c(1L, 2L, 3L)
+ids <- c(1L, 2L, 2L)
+```
+
+### Your own rule
+
+`Refine()` adds any rule on top of a type, with your message:
+
+```{r}
+#| error: true
+Password <- Refine(
+  Scalar(String),
+  function(x) nchar(x) >= 8,
+  message = "must be at least 8 characters"
+)
+
+pw %:% Password %<-% "correct horse battery"
+pw <- "short"
+```
+:::
+
+## A fixed set of values
+
+`Enum()` accepts values from a fixed set. `Literal()` is stricter: it takes one value at a time, of exactly the same type, so `Literal(200)` refuses `200L`.
+
+```{r}
+#| error: true
+status %:% Enum("draft", "published", "archived") %<-% "draft"
+status <- "deleted"
+```
+
+## Combining types
+
+`A | B` accepts either type, and `A & B` requires both. Put them in parentheses after `%:%`:
+
+```{r}
+#| error: true
+id %:% (String | Integer) %<-% "u-1"
+id <- 42L
+id <- TRUE
+
+Percent <- Numeric & Between(0, 100)
+check_type(120, Percent)
+```
+
+## Custom types
+
+When no built-in type fits, `create_type()` turns any test into a type:
+
+```{r}
+#| error: true
+Even <- create_type("even", function(x) is.numeric(x) && all(x %% 2 == 0))
+
+n %:% Even %<-% 4
+n <- 3
+```
+
+## Working with typed variables
+
+`x %:% Type` on its own declares a variable. Reading it before it has a value is an error, so a forgotten assignment doesn't go unnoticed. If it already has a value, the value is checked and kept:
+
+```{r}
+#| error: true
+city <- "Berlin"
+city %:% String
+city <- 1
+```
+
+`type_of()` returns a variable's type, and `untype()` turns it back into a plain variable:
+
+```{r}
+age %:% Numeric %<-% 30
+type_of(age)
+
+untype(age)
+age <- "no longer checked"
+```
+
+`infer_type()` suggests a type from an example value:
+
+```{r}
+infer_type(list(name = "Ada", joined = as.Date("2024-01-01"), tags = c("r", "stats")))
+```
+
+::: {.callout-warning appearance="simple"}
+A variable declared without a value can't be saved with `save.image()`, and package code must give top-level typed variables a value right away with `%<-%`, because both read every variable.
+:::

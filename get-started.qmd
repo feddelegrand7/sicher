@@ -1,0 +1,203 @@
+---
+title: "Get started"
+subtitle: "The five ideas you need, in ten minutes."
+---
+
+```{r}
+#| include: false
+library(sicher)
+```
+
+## Install
+
+```{r}
+#| eval: false
+install.packages("sicher")
+
+# or the development version
+# install.packages("pak")
+pak::pak("feddelegrand7/sicher")
+```
+
+```{r}
+library(sicher)
+```
+
+::: {.callout-tip appearance="simple"}
+Prefer to try first? The [Playground](playground.qmd) runs sicher in your browser, nothing to install.
+:::
+
+## 1. Give a variable a type
+
+`%:%` gives a variable a type and `%<-%` assigns its value. From then on, a plain `<-` is checked against the type:
+
+```{r}
+#| error: true
+name %:% String  %<-% "Ada"
+age  %:% Numeric %<-% 36
+
+age <- 37            # fine
+age <- "thirty-seven" # refused
+```
+
+The value stays what it was before the refused assignment:
+
+```{r}
+age
+```
+
+You can also declare the type first and assign later, with a regular `<-`:
+
+```{r}
+#| error: true
+total %:% Numeric
+
+total <- 10
+total <- "ten"
+```
+
+::: {.callout-note collapse="true"}
+## How does it work?
+A typed variable is an [active binding](https://stat.ethz.ch/R-manual/R-devel/library/base/html/bindenv.html): R calls a small function every time the variable is read or written. The function keeps the value and its type, and checks every new value before storing it. Reading the variable costs nothing extra.
+:::
+
+## 2. Pick a type
+
+The basic types match R's own: `Integer`, `Double`, `Numeric`, `String`, `Bool`, `List`, `DataFrame`, `Function`, `Date`, `Any` and `Null`.
+
+Remember that in R `42` is a double and `42L` is an integer. `Numeric` accepts both.
+
+Modifiers add rules to a type, and you can nest them:
+
+```{r}
+#| error: true
+id     %:% Scalar(Integer)       %<-% 7L       # exactly one value
+score  %:% Between(0, 100)       %<-% 88       # a range
+status %:% Enum("draft", "live") %<-% "draft"  # a fixed set
+note   %:% Optional(String)      %<-% NULL     # or NULL
+VAT    %:% Readonly(Double)      %<-% 0.2      # can't change
+
+status <- "archived"
+VAT <- 0.25
+```
+
+Use `|` when either of two types is fine. Put the union in parentheses:
+
+```{r}
+key %:% (String | Integer) %<-% "a1"
+key <- 2L
+```
+
+[All types and modifiers →](guide/types.qmd)
+
+## 3. Describe lists and data frames
+
+`create_list_type()` describes the fields of a list. Errors list every problem with its location:
+
+```{r}
+#| error: true
+Person <- create_list_type(list(
+  name  = String,
+  age   = Numeric,
+  email = Optional(String)   # may be left out
+))
+
+ada %:% Person %<-% list(name = "Ada", age = 36)
+
+ada <- list(name = 1, mail = "ada@example.com")
+```
+
+`create_dataframe_type()` does the same for the columns of a data frame, and `ListOf()` checks every element of a list:
+
+```{r}
+#| error: true
+Sales <- create_dataframe_type(list(product = String, units = Integer))
+
+sales %:% Sales %<-% data.frame(product = c("tea", "cake"), units = c(3L, 5L))
+
+people %:% ListOf(Person) %<-% list(
+  list(name = "Ada", age = 36),
+  list(name = "Alan", age = "41")
+)
+```
+
+[Lists and data frames →](guide/lists-and-data-frames.qmd)
+
+## 4. Type your functions
+
+`typed_function()` checks the arguments of a function, and its result if you give `.return`:
+
+```{r}
+#| error: true
+greet <- typed_function(
+  function(name, times = 1) strrep(paste0("Hi ", name, "! "), times),
+  params  = list(name = Scalar(String), times = Whole),
+  .return = String
+)
+
+greet("Ada", 2)
+greet("Ada", 1.5)
+```
+
+Inside any function, `x %:% Type` on its own checks an argument that already has a value:
+
+```{r}
+#| error: true
+mean_salary <- function(salaries) {
+  salaries %:% Numeric
+  mean(salaries)
+}
+
+mean_salary(c(1800, "2300", 4000))
+```
+
+Without the check, `mean()` would only warn and return `NA`.
+
+[Typed functions →](guide/functions.qmd)
+
+## 5. Check data without a typed variable
+
+For data you receive, such as a file, a form or an API response, check the value directly:
+
+| Function | Gives back |
+|----|----|
+| `is_type(x, Type)` | `TRUE` or `FALSE` |
+| `check_type(x, Type)` | `TRUE`, or an error |
+| `parse_as(x, Type)` | the value, or an error |
+| `safe_parse(x, Type)` | a result with `success`, `data` and `issues`; never an error |
+
+```{r}
+res <- safe_parse(list(name = "Ada", age = "36"), Person)
+res$success
+res$issues[, c("path", "message")]
+```
+
+[Validating data →](guide/validation.qmd)
+
+## Turning checks off
+
+The `sicher.mode` option decides what happens to a wrong value:
+
+| `options(sicher.mode = )` | A wrong value… |
+|----|----|
+| `"on"` (default) | is an error |
+| `"warn"` | gives a warning and is kept, which helps when adding types to existing code |
+| `"off"` | is not checked; typed variables become plain variables |
+
+```{r}
+options(sicher.mode = "warn")
+count %:% Integer %<-% 1L
+count <- "many"
+options(sicher.mode = "on")
+```
+
+## Where next?
+
+```{=html}
+<div class="next-steps">
+  <a class="feature-card" href="guide/types.html"><h3>Types and modifiers</h3><p>Every built-in type and rule.</p></a>
+  <a class="feature-card" href="guide/more-types.html"><h3>More type shapes</h3><p>Tagged unions, tuples, recursive and branded types.</p></a>
+  <a class="feature-card" href="playground.html"><h3>Playground</h3><p>Run sicher in your browser.</p></a>
+  <a class="feature-card" href="api.html"><h3>Reference</h3><p>Every function, on one page.</p></a>
+</div>
+```

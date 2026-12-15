@@ -3,29 +3,82 @@ project:
   output-dir: docs
 
 website:
-  title: "sicher: Type Safety for R"
-  description: "A comprehensive type checking system for R."
+  title: "sicher"
+  description: "Runtime type checking for R: typed variables, typed functions and data validation."
+  site-url: https://feddelegrand7.github.io/sicher/
+  repo-url: https://github.com/feddelegrand7/sicher
+  favicon: images/favicon.png
+  page-navigation: true
+  back-to-top-navigation: true
+  search:
+    location: navbar
+    type: overlay
   navbar:
+    logo: images/logo.svg
+    logo-alt: "sicher logo: a kangaroo holding a shield with an R"
     left:
-      - href: index.qmd
-        text: Home
-      - href: features.qmd
-        text: Features
+      - href: get-started.qmd
+        text: Get Started
+      - text: Guide
+        menu:
+          - href: guide/types.qmd
+          - href: guide/lists-and-data-frames.qmd
+          - href: guide/functions.qmd
+          - href: guide/validation.qmd
+          - href: guide/more-types.qmd
+          - href: guide/json-and-apis.qmd
       - href: api.qmd
-        text: API Reference
+        text: Reference
       - href: playground.qmd
         text: Playground
     right:
+      - text: VS Code
+        icon: code-square
+        href: https://marketplace.visualstudio.com/items?itemName=feddelegrand7.sicher-vscode
       - icon: github
         href: https://github.com/feddelegrand7/sicher
+        aria-label: GitHub
+  sidebar:
+    - id: guide
+      title: Guide
+      style: docked
+      contents:
+        - get-started.qmd
+        - section: Guide
+          contents:
+            - guide/types.qmd
+            - guide/lists-and-data-frames.qmd
+            - guide/functions.qmd
+            - guide/validation.qmd
+            - guide/more-types.qmd
+            - guide/json-and-apis.qmd
+        - api.qmd
+  page-footer:
+    left: "sicher is released under the MIT license."
+    right:
+      - text: CRAN
+        href: https://CRAN.R-project.org/package=sicher
+      - text: GitHub
+        href: https://github.com/feddelegrand7/sicher
+      - text: News
+        href: https://github.com/feddelegrand7/sicher/blob/main/NEWS.md
 
 format:
   html:
-    theme: cosmo
-    css: styles.css
+    theme:
+      light: [cosmo, theme.scss]
+      dark: [cosmo, theme-dark.scss]
     toc: true
-    toc-depth: 3
-    code-fold: false
-    code-tools: false
+    toc-depth: 2
+    toc-title: On this page
+    code-copy: true
+    code-overflow: wrap
+    link-external-newwindow: true
+    highlight-style: a11y
+    smooth-scroll: true
+
+knitr:
+  opts_chunk:
+    comment: ""
 
 editor: visual

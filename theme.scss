@@ -1,0 +1,33 @@
+/*-- scss:defaults --*/
+// Colours of the kangaroo logo.
+$sicher-navy: #2b4a6f;
+$sicher-blue: #2160b0;
+$sicher-orange: #dc8f4f;
+$sicher-gold: #f2b233;
+$sicher-sky: #eaf5ff;
+
+$primary: $sicher-blue;
+$link-color: $sicher-blue;
+$navbar-bg: #ffffff;
+$navbar-fg: $sicher-navy;
+$navbar-hl: $sicher-blue;
+$body-bg: #ffffff;
+$body-color: #1f2d3d;
+$headings-color: $sicher-navy;
+$headings-font-weight: 700;
+$font-family-sans-serif: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+$font-family-monospace: "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace;
+$code-color: #b4541b;
+$code-block-bg: #f6f9fc;
+$code-block-border-left: $sicher-orange;
+$border-radius: .5rem;
+$footer-bg: #f6f9fc;
+$card-bg: #ffffff;
+$card-border: #dde7f1;
+$error-bg: #fdf0ee;
+$error-fg: #9b2c1f;
+$error-border: #e4b4ac;
+
+/*-- scss:rules --*/
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap");
+@import "_sicher.scss";

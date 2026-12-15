@@ -1,0 +1,138 @@
+---
+title: "Validating data"
+subtitle: "Check values that come from outside, clean them on the way in, and read the errors."
+---
+
+```{r}
+#| include: false
+library(sicher)
+```
+
+## Four ways to check a value
+
+Typed variables are one way to use a type. These functions check a value directly:
+
+| Function | Gives back |
+|----|----|
+| `is_type(x, Type)` | `TRUE` or `FALSE` |
+| `check_type(x, Type)` | `TRUE`, or an error |
+| `parse_as(x, Type)` | the value, cleaned by the type; or an error |
+| `safe_parse(x, Type)` | a result with `success`, `data` and `issues`; never an error |
+
+```{r}
+#| error: true
+Task <- create_list_type(list(id = Integer, title = String, done = Bool))
+
+raw <- list(
+  list(id = 1L, title = "Buy milk", done = FALSE),
+  list(id = "2", title = 3)
+)
+
+is_type(raw, ListOf(Task))
+parse_as(raw, ListOf(Task), context = "tasks")
+```
+
+`safe_parse()` returns the problems as a data frame, which is handy to log or to show:
+
+```{r}
+res <- safe_parse(raw, ListOf(Task))
+res$success
+res$issues[, c("path", "message")]
+```
+
+## Reading errors
+
+Every problem is reported, with where it is. For vectors and data frames, the message names the elements or rows that failed:
+
+```{r}
+#| error: true
+Patients <- create_dataframe_type(list(age = Positive, name = NonNA(String)))
+check_type(data.frame(age = c(31, -2, -5), name = c("Ann", NA, "Bo")), Patients)
+```
+
+Misspelled field names, `Enum()` values and union tags come with a suggestion:
+
+```{r}
+#| error: true
+Account <- create_list_type(list(name = String, status = Enum("active", "inactive")))
+check_type(list(nmae = "Ann", status = "actve"), Account)
+```
+
+Type errors have the class `sicher_type_error`, so you can catch them on their own:
+
+```{r}
+tryCatch(
+  check_type("a", Numeric),
+  sicher_type_error = function(e) "not a number, using the default"
+)
+```
+
+## Cleaning values on the way in
+
+Some types change the value as well as checking it. `parse_as()`, typed variables and typed functions keep the changed value.
+
+::: panel-tabset
+### Default
+
+`Default(T, value)` replaces `NULL` or a missing field:
+
+```{r}
+Config <- create_list_type(list(host = String, port = Default(Integer, 8080L)))
+parse_as(list(host = "localhost"), Config)
+```
+
+### Coerce
+
+`Coerce(T)` converts a value with the matching `as.*()` function when it isn't of the right type yet. A value that can't be converted is an error, not a silent `NA`:
+
+```{r}
+#| error: true
+parse_as("42", Coerce(Numeric))
+parse_as("2024-05-01", Coerce(Date))
+parse_as("forty-two", Coerce(Numeric))
+```
+
+### Transform
+
+`Transform(T, fn)` checks a value, then always passes it through `fn`:
+
+```{r}
+Email <- Transform(Scalar(String), function(x) tolower(trimws(x)))
+parse_as("  Ada@Example.COM ", Email)
+```
+
+### Pipe
+
+`Pipe()` chains types: each one parses the result of the one before:
+
+```{r}
+#| error: true
+Share <- Pipe(Coerce(Numeric), Transform(Numeric, function(x) x / 100), Between(0, 1))
+parse_as("42", Share)
+parse_as("420", Share)
+```
+:::
+
+## Rules across fields
+
+`Refine()` adds a rule about a whole value. When a rule involves several fields, `Check()` reports each problem at the field it is about:
+
+```{r}
+Booking <- Check(
+  create_list_type(list(start = Date, end = Date, adults = Integer, kids = Integer)),
+  function(x, ctx) {
+    if (x$end < x$start) ctx$issue("must be after start", path = "end")
+    if (x$adults == 0L && x$kids > 0L) ctx$issue("children need an adult", path = "kids")
+  }
+)
+
+res <- safe_parse(
+  list(start = as.Date("2024-05-10"), end = as.Date("2024-05-01"), adults = 0L, kids = 2L),
+  Booking
+)
+res$issues[, c("path", "message")]
+```
+
+## Next
+
+To read and write JSON, answer API requests with errors per field, or load settings from environment variables, see [JSON and APIs](json-and-apis.qmd).

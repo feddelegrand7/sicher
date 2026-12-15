@@ -1,0 +1,109 @@
+---
+title: "Typed functions"
+subtitle: "Check what goes into a function and what comes out."
+---
+
+```{r}
+#| include: false
+library(sicher)
+```
+
+## `typed_function()`
+
+`typed_function()` wraps a function. `params` gives the types of the arguments, and `.return` the type of the result:
+
+```{r}
+#| error: true
+add <- typed_function(
+  function(x, y) x + y,
+  params  = list(x = Numeric, y = Numeric),
+  .return = Numeric
+)
+
+add(1, 2)
+add("1", 2)
+```
+
+The wrapped function has the same arguments as the original, so callers don't change. Arguments that are not in `params` are not checked.
+
+### Optional arguments
+
+Give an argument with a default an `Optional()` type when `NULL` is allowed:
+
+```{r}
+#| error: true
+greet <- typed_function(
+  function(name, title = NULL) {
+    if (is.null(title)) paste("Hello,", name) else paste("Hello,", title, name)
+  },
+  params = list(name = String, title = Optional(String))
+)
+
+greet("Ada")
+greet("Ada", title = "Dr.")
+greet("Ada", title = 1)
+```
+
+### Checking the result
+
+`.return` catches a function that returns the wrong thing, for example after a change to its code:
+
+```{r}
+#| error: true
+Person <- create_list_type(list(name = String, age = Numeric))
+
+make_person <- typed_function(
+  function(name, age) paste(name, age),   # should return a list
+  params  = list(name = String, age = Numeric),
+  .return = Person
+)
+
+make_person("Ada", 36)
+```
+
+## Checking arguments inside a function
+
+Without `typed_function()`, `x %:% Type` on its own line checks an argument. The argument then stays typed until the function returns:
+
+```{r}
+#| error: true
+mean_salary <- function(salaries) {
+  salaries %:% NonNA(Numeric)
+  mean(salaries)
+}
+
+mean_salary(c(1800, 2300, 4000))
+mean_salary(c(1800, NA, 4000))
+```
+
+## Functions as values
+
+`FunctionOf()` is the type of a function with given arguments. A function stored in such a variable is wrapped with `typed_function()`, so its calls are checked too:
+
+```{r}
+#| error: true
+Formatter <- FunctionOf(list(x = Numeric), .return = String)
+
+fmt %:% Formatter %<-% function(x) format(x, nsmall = 2)
+fmt(3)
+fmt("3")
+```
+
+`HasMethods()` accepts any object that works with some generic functions, whatever its class:
+
+```{r}
+#| error: true
+Model <- HasMethods("predict", "residuals")
+
+summarise_fit <- typed_function(
+  function(model) summary(residuals(model)),
+  params = list(model = Model)
+)
+
+summarise_fit(lm(mpg ~ wt, data = mtcars))
+summarise_fit(list(coefficients = 1))
+```
+
+## Turning checks off
+
+`options(sicher.mode = "off")` makes typed functions call the original function without any check, and `"warn"` turns errors into warnings. See [Get started](../get-started.qmd#turning-checks-off).

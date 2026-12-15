@@ -1,29 +1,126 @@
 ---
 title: "Playground"
-subtitle: "Try sicher in your browser, no installation needed"
+subtitle: "Run sicher in your browser. Nothing to install, and nothing is sent to a server."
+toc: false
 filters:
   - webr
 webr:
-  packages: ['sicher']
+  packages: ['sicher', 'jsonlite']
   repos:
     - https://feddelegrand7.r-universe.dev
   show-startup-message: true
 ---
 
-The console below runs R directly in your browser with [webR](https://docs.r-wasm.org/webr/latest/). Nothing is sent to a server. The first visit downloads R and the packages, which takes a few seconds; after that, code runs instantly.
+R runs in this page with [webR](https://docs.r-wasm.org/webr/latest/). The first visit downloads R and the packages, which takes a few seconds; after that, code runs instantly. The playground uses the latest version of sicher on GitHub.
 
-The playground installs the latest build of sicher from GitHub, through [r-universe](https://feddelegrand7.r-universe.dev/sicher).
+**Pick an example, press Run Code, then change the code and run it again.** Each example has a line that fails on purpose: fix it, or break something else.
 
-## Try it
-
-Declare a typed variable, then try to assign a value of the wrong type. Press **Run Code** to see sicher stop it, then edit the code and run it again: try another type such as `String` or `Scalar(Numeric)`, or change the value.
+::: playground
+::: panel-tabset
+### Variables
 
 ```{webr-r}
 library(sicher)
 
-x %:% Integer %<-% 20L
+age %:% Numeric %<-% 30
+age <- 31
 
-x <- "hello error"
+# Try a string, then try Readonly(Numeric) as the type
+age <- "thirty-two"
 ```
 
-To use sicher in your own R session, install it with `install.packages("sicher")`, then head to the [Features](features.qmd) page for everything it can do.
+### Declare first
+
+```{webr-r}
+library(sicher)
+
+total %:% Numeric   # a type, but no value yet
+
+total <- 10
+total <- total + 5
+total
+
+total <- "fifteen"
+```
+
+### Lists
+
+```{webr-r}
+library(sicher)
+
+User <- create_list_type(list(
+  name  = String,
+  email = Optional(String),
+  role  = Enum("admin", "editor", "viewer")
+))
+
+user %:% User %<-% list(name = "Ada", role = "admin")
+user$email <- "ada@example.com"
+
+# Every problem is reported, with a suggestion for the typo
+user <- list(name = 1, role = "admn")
+```
+
+### Data frames
+
+```{webr-r}
+library(sicher)
+
+Patients <- create_dataframe_type(list(
+  id  = Integer,
+  age = Between(0, 120)
+))
+
+patients <- data.frame(id = 1:4, age = c(34, -1, 150, 61))
+
+# Which rows are wrong?
+check_type(patients, Patients)
+```
+
+### Functions
+
+```{webr-r}
+library(sicher)
+
+area <- typed_function(
+  function(width, height) width * height,
+  params  = list(width = Positive, height = Positive),
+  .return = Numeric
+)
+
+area(3, 4)
+area(3, -4)
+```
+
+### JSON
+
+```{webr-r}
+library(sicher)
+
+Order <- create_list_type(list(
+  id    = Scalar(Integer),
+  items = ListOf(create_list_type(list(sku = String, qty = Whole)))
+))
+
+validate_json('{"id": 7, "items": [{"sku": "A1", "qty": 2}]}', Order)
+
+# Now break it: a string id, a missing qty
+res <- safe_parse(jsonlite::fromJSON('{"id": "7", "items": [{"sku": "A1"}]}', simplifyVector = FALSE), Order)
+res$issues[, c("path", "message")]
+```
+
+### Your own
+
+```{webr-r}
+library(sicher)
+
+# Write anything here. Some ideas:
+#   x %:% (String | Integer) %<-% "a"
+#   ids %:% Unique(Integer) %<-% c(1L, 2L, 2L)
+#   infer_type(mtcars)
+
+```
+:::
+:::
+
+When you're ready, install it with `install.packages("sicher")` and read [Get started](get-started.qmd).

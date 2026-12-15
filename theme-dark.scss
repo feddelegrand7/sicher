@@ -1,0 +1,34 @@
+/*-- scss:defaults --*/
+$sicher-navy: #c9dcf2;
+$sicher-blue: #7fb3ff;
+$sicher-orange: #e9a46a;
+$sicher-gold: #f2c14e;
+$sicher-sky: #162436;
+
+$body-bg: #0f1722;
+$body-color: #d8e1ec;
+$primary: $sicher-blue;
+$link-color: $sicher-blue;
+$navbar-bg: #0f1722;
+$navbar-fg: #d8e1ec;
+$navbar-hl: $sicher-blue;
+$headings-color: #eaf2fb;
+$headings-font-weight: 700;
+$font-family-sans-serif: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+$font-family-monospace: "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace;
+$code-color: #f0a36b;
+$code-block-bg: #162130;
+$code-block-border-left: $sicher-orange;
+$border-radius: .5rem;
+$footer-bg: #0c131c;
+$card-bg: #152031;
+$card-border: #24344a;
+$error-bg: #2a1717;
+$error-fg: #f3b4aa;
+$error-border: #5c2b25;
+$input-bg: #162130;
+$light: #1d2a3b;
+
+/*-- scss:rules --*/
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap");
+@import "_sicher.scss";

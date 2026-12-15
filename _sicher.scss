@@ -1,0 +1,129 @@
+// Rules shared by the light and dark themes. Variables come from theme.scss / theme-dark.scss.
+
+.navbar { border-bottom: 1px solid rgba(127, 150, 180, .2); }
+.navbar-brand img, .navbar-logo { max-height: 34px; }
+.navbar-title { font-weight: 800; letter-spacing: -.01em; }
+
+h1, h2, h3 { letter-spacing: -.015em; }
+.quarto-title .title { font-weight: 800; }
+
+// Code and output
+div.sourceCode { border-radius: $border-radius; }
+pre code, code { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+pre code { font-size: .875em; }
+.cell-output pre {
+  border-radius: $border-radius;
+  padding: .6rem .85rem;
+  margin-top: -.35rem;
+  border: 1px solid $card-border;
+  background: transparent;
+  font-size: .85em;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.cell-output-error pre, .cell-output-stderr pre {
+  background: $error-bg;
+  border-color: $error-border;
+  color: $error-fg;
+}
+.cell-output-error pre code, .cell-output-stderr pre code { color: inherit; }
+
+// Callouts: softer
+.callout { border-radius: $border-radius; }
+
+// ---------- Home page ----------
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  gap: 2.5rem;
+  align-items: center;
+  padding: 3.5rem 0 2.5rem;
+}
+.hero-logo { width: 100%; max-width: 300px; justify-self: center; filter: drop-shadow(0 18px 30px rgba(33, 96, 176, .18)); animation: float 6s ease-in-out infinite; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) { .hero-logo { animation: none; } }
+.hero .hero-title {
+  color: $headings-color;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.08;
+  margin: 0 0 1rem;
+  border: none;
+}
+.hero .hero-title .accent { color: $sicher-orange; }
+.hero .lead { font-size: 1.2rem; opacity: .9; max-width: 36rem; }
+.hero .pronounce { font-size: .95rem; opacity: .7; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0 1rem; }
+.hero-actions .btn { font-weight: 600; padding: .6rem 1.2rem; border-radius: 999px; }
+.btn-ghost { border: 1px solid $card-border; color: inherit; }
+.btn-ghost:hover { border-color: $primary; color: $primary; }
+.install { width: fit-content; min-width: 18rem; position: relative; }
+.install div.sourceCode { margin: 0; }
+@media (max-width: 767px) {
+  .hero { grid-template-columns: 1fr; padding-top: 1.5rem; }
+  .hero-logo { max-width: 180px; grid-row: 1; }
+}
+
+.section-title { text-align: center; margin: 3.5rem 0 .5rem; border: none; font-weight: 800; }
+.section-sub { text-align: center; opacity: .75; max-width: 40rem; margin: 0 auto 1.75rem; }
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+  @media (max-width: 991px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 575px) { grid-template-columns: 1fr; }
+}
+a.feature-card {
+  display: block;
+  padding: 1.25rem 1.25rem 1.1rem;
+  border: 1px solid $card-border;
+  border-radius: .9rem;
+  background: $card-bg;
+  color: inherit;
+  text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+a.feature-card:hover {
+  transform: translateY(-3px);
+  border-color: $primary;
+  box-shadow: 0 10px 24px rgba(33, 96, 176, .12);
+}
+.feature-card .icon { font-size: 1.5rem; color: $sicher-orange; }
+.feature-card h3 { font-size: 1.05rem; margin: .5rem 0 .35rem; }
+.feature-card p { font-size: .92rem; opacity: .8; margin: 0; }
+.feature-card .more { font-size: .85rem; font-weight: 600; color: $primary; margin-top: .6rem; display: inline-block; }
+
+.showcase .panel-tabset { border-radius: .9rem; }
+.showcase .nav-tabs .nav-link { font-weight: 600; }
+
+.editor-band {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: 2rem;
+  align-items: center;
+  margin: 3rem 0;
+  padding: 2rem;
+  border-radius: 1.1rem;
+  background: $sicher-sky;
+  border: 1px solid $card-border;
+}
+.editor-band img { width: 100%; border-radius: .6rem; box-shadow: 0 14px 30px rgba(0, 0, 0, .18); }
+.editor-band h2 { border: none; margin-top: 0; }
+@media (max-width: 767px) { .editor-band { grid-template-columns: 1fr; } }
+
+// "Next" links at the end of guide pages
+.next-steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .75rem; }
+
+// Reference tables
+.reference table { font-size: .93rem; }
+.reference table td:first-child { white-space: nowrap; }
+
+// Playground
+.playground .panel-tabset .tab-content { padding-top: .5rem; }
+
+// The home page has no title block.
+.install pre { margin: 0; padding: .55rem .85rem; border-left: 3px solid $sicher-orange; background: $code-block-bg; border-radius: $border-radius; }
+.showcase { max-width: 900px; margin: 0 auto; }
+.panel-tabset .nav-tabs .nav-link.active { color: $headings-color; background-color: $body-bg; }

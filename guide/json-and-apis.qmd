@@ -1,0 +1,109 @@
+---
+title: "JSON and APIs"
+subtitle: "Read and write JSON, answer bad requests clearly, and load settings from the environment."
+---
+
+```{r}
+#| include: false
+library(sicher)
+```
+
+The functions on this page that read or write JSON need the **jsonlite** package.
+
+## Reading JSON
+
+`validate_json()` parses JSON and checks it in one step:
+
+```{r}
+#| error: true
+Order <- create_list_type(list(
+  id    = Scalar(Integer),
+  items = ListOf(create_list_type(list(sku = Scalar(String), qty = Scalar(Whole))))
+))
+
+validate_json('{"id": 7, "items": [{"sku": "A1", "qty": 2}]}', Order)
+validate_json('{"id": "7", "items": [{"sku": "A1"}]}', Order)
+```
+
+### Other naming styles
+
+Data from other systems often uses `camelCase`. The `alias` argument reads fields under another name and stores them under the R name. `Alias()` renames a single field:
+
+```{r}
+Customer <- create_list_type(list(
+  customer_id = Scalar(Integer),
+  full_name   = Alias(Scalar(String), "name"),
+  signed_up   = Coerce(Scalar(Date))
+), alias = "camel")
+
+customer <- validate_json(
+  '{"customerId": 42, "name": "Ann Lee", "signedUp": "2024-03-01"}',
+  Customer
+)
+str(customer)
+```
+
+## Writing JSON
+
+`to_json()` checks a value and writes it with the external names. The type decides the shape: a `Scalar()` field is written as a JSON value, other vectors as arrays:
+
+```{r}
+cat(to_json(customer, Customer, pretty = TRUE))
+```
+
+`dump_as()` does the same but returns an R list, for example for a plumber endpoint.
+
+## JSON Schema
+
+`to_json_schema()` exports a type as JSON Schema, for API documentation or the input of a tool for a language model. `Describe()` adds descriptions and examples:
+
+```{r}
+WeatherArgs <- create_list_type(list(
+  city = Describe(Scalar(String), "City name", examples = c("Paris", "Oslo")),
+  unit = Default(Scalar(Enum("celsius", "fahrenheit")), "celsius")
+))
+
+cat(to_json_schema(WeatherArgs, json = TRUE))
+```
+
+## Errors for forms and APIs
+
+`field_errors()` groups the messages by field, to show next to each input of a form. `problem_json()` builds an [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) body for a `400` or `422` response:
+
+```{r}
+Signup <- create_list_type(list(email = Matches("@"), age = Scalar(Between(18, 120))))
+res <- safe_parse(list(email = "nope", age = 12), Signup)
+
+field_errors(res)
+```
+
+In a plumber endpoint:
+
+```{r}
+#| eval: false
+#* @post /signup
+function(req, res) {
+  parsed <- safe_parse(req$body, Signup)
+  if (!parsed$success) {
+    res$status <- 422
+    return(problem_json(parsed, status = 422))
+  }
+  create_account(parsed$data)
+}
+```
+
+## Settings from environment variables
+
+`parse_env()` reads one environment variable per field, converts the text to the field's type and checks it. A misconfigured app stops at startup, with every problem listed:
+
+```{r}
+#| error: true
+Settings <- create_list_type(list(
+  port  = Default(Scalar(Integer), 8080L),
+  debug = Default(Scalar(Bool), FALSE)
+))
+
+# parse_env() reads Sys.getenv(); `env` stands in for it here
+parse_env(Settings, prefix = "APP_", env = c(APP_PORT = "9000", APP_DEBUG = "yes"))
+parse_env(Settings, prefix = "APP_", env = c(APP_PORT = "80.5"))
+```

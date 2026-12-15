@@ -13,941 +13,119 @@ knitr::opts_chunk$set(
 )
 ```
 
-# sicher
+# sicher <img src="man/figures/logo.png" align="right" height="139" alt="sicher logo: a kangaroo holding a shield with an R" />
 
 <!-- badges: start -->
 
-[![CRAN status](https://www.r-pkg.org/badges/version/sicher)](https://CRAN.R-project.org/package=sicher) [![R-CMD-check](https://github.com/feddelegrand7/sicher/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/feddelegrand7/sicher/actions/workflows/R-CMD-check.yaml)
+[![CRAN status](https://www.r-pkg.org/badges/version/sicher)](https://CRAN.R-project.org/package=sicher) [![R-CMD-check](https://github.com/feddelegrand7/sicher/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/feddelegrand7/sicher/actions/workflows/R-CMD-check.yaml) [![R badge](https://img.shields.io/badge/Build%20with-♥%20and%20R-blue)](https://github.com/feddelegrand7/sicher) [![metacran downloads](https://cranlogs.r-pkg.org/badges/sicher)](https://cran.r-project.org/package=sicher) [![metacran downloads](https://cranlogs.r-pkg.org/badges/grand-total/sicher)](https://cran.r-project.org/package=sicher)
 
 <!-- badges: end -->
 
-**sicher** (German for *safe* or *certain* and pronounced *zeesher*) is an R package that brings runtime type safety to R programming. Declare types for your variables and have them enforced automatically on every assignment, catching type errors early and making your code more robust and self-documenting. 🛡️
+**sicher** brings types to R. Give a variable, a function or a data set a type, and R refuses any value that does not fit, with a message that says what is wrong and where.
 
-**sicher** implements runtime type safety in R by attaching types to variables via active bindings rather than traditional attributes or classes. When a variable is declared with a type (e.g., `x %:% Numeric %<-% 5`), it is replaced by an active binding that wraps the value inside a closure with a private environment storing both the value and its associated type.
+*sicher* is German for *safe*, and is pronounced *zee-sher*.
 
-Every read and write to the variable is intercepted: reads return the stored value, while writes trigger validation through the type’s checker function before updating. This design provides strong guarantees that values cannot violate their declared types, enabling expressive and composable type definitions (including unions, structured lists, and data frame schemas).
+📖 **[Website](https://feddelegrand7.github.io/sicher/)** · 🚀 **[Get started](https://feddelegrand7.github.io/sicher/get-started.html)** · ▶️ **[Try it in your browser](https://feddelegrand7.github.io/sicher/playground.html)**
 
-## 📦 Installation
-
-You can install the `sicher` package from `CRAN` with:
-
-```{r, eval=FALSE}
-install.packages("sicher")
-```
-
-or install the development version from GitHub:
+## Installation
 
 ```{r, eval = FALSE}
-# install.packages("devtools")
-devtools::install_github("feddelegrand7/sicher")
+install.packages("sicher")
+
+# or the development version
+# install.packages("pak")
+pak::pak("feddelegrand7/sicher")
 ```
 
-## 🚀 Quick Start
+## Typed variables
+
+`%:%` gives a variable a type and `%<-%` assigns its value. Every later assignment is checked:
 
 ```{r, error = TRUE}
 library(sicher)
 
-# Annotate a variable with a type, then assign a value
-name %:% String  %<-% "Alice"
-age  %:% Numeric %<-% 30
-
-# The type is enforced on every subsequent assignment
-age <- "thirty"   # Error: Type error
+age %:% Numeric %<-% 30
+age <- 31
+age <- "thirty-two"
 ```
 
 You can also declare the type first and assign with a regular `<-`:
 
 ```{r, error = TRUE}
-count %:% Integer
-
-count <- 42L
-count <- "many"   # Error: Type error
-```
-
-## ✨ Core Features
-
-### 🧩 Built-in Types
-
-sicher ships with a complete set of primitive and container types:
-
-| Type        | Checks            |
-|-------------|-------------------|
-| `Integer`   | `is.integer()`    |
-| `Double`    | `is.double()`     |
-| `Numeric`   | `is.numeric()`    |
-| `String`    | `is.character()`  |
-| `Bool`      | `is.logical()`    |
-| `List`      | `is.list()`       |
-| `DataFrame` | `is.data.frame()` |
-| `Function`  | `is.function()`   |
-| `Any`       | always passes     |
-| `Null`      | `is.null()`       |
-| `Date`      | `inherits(x, "Date")`    |
-| `DateTime`  | `inherits(x, "POSIXct")` |
-| `Environment` | `is.environment()` |
-| `Positive`  | numeric, all `> 0`, no `NA` |
-| `NonNegative` | numeric, all `>= 0`, no `NA` |
-| `Whole`     | numeric whole numbers (`3` or `3L`, not `3.5`) |
-
-A few more are built with factory functions:
-
-| Factory | Checks |
-|---------|--------|
-| `Factor(levels = NULL)` | a factor, optionally with exactly these levels |
-| `MatrixOf(type = Any, nrow = NULL, ncol = NULL)` | a matrix with the given element type and dimensions |
-| `InstanceOf(class)` | an object inheriting from `class` (S3, S4 or R6) |
-
-```{r, error = TRUE}
-x    %:% Integer   %<-% 42L
-y    %:% Double    %<-% 3.14
-flag %:% Bool      %<-% TRUE
-df   %:% DataFrame %<-% data.frame(a = 1:3)
-
-price %:% Positive %<-% 9.99
-price <- 0      # Error: not > 0
-
-size %:% Factor(c("S", "M", "L")) %<-% factor("M", levels = c("S", "M", "L"))
-model %:% InstanceOf("lm") %<-% lm(mpg ~ wt, data = mtcars)
-```
-
-### ⚙️ Operators
-
-| Operator | Purpose                         |
-|----------|---------------------------------|
-| `%:%`    | Declare the type of a variable  |
-| `%<-%`   | Assign a value in the same statement (type-checked) |
-
-`%:%` works on its own, so a variable can be declared before its value is known. Reading it before it has a value is an error:
-
-```{r, error = TRUE}
 total %:% Numeric
-total             # Error: no value yet
-
 total <- 10
-total
 ```
 
-If the variable already has a value, that value is checked and kept:
+## Types you can combine
+
+Start from a basic type (`Integer`, `Double`, `Numeric`, `String`, `Bool`, `List`, `DataFrame`, `Date`…) and add rules:
 
 ```{r, error = TRUE}
-city <- "Berlin"
-city %:% String
+id     %:% Scalar(Integer)         %<-% 7L
+score  %:% Between(0, 100)         %<-% 88
+status %:% Enum("draft", "live")   %<-% "draft"
+key    %:% (String | Integer)      %<-% "a1"
+LIMIT  %:% Readonly(Integer)       %<-% 100L
 
-city <- 1   # Error: Type error
+LIMIT <- 200L
 ```
 
-This is also a short way to check a function argument:
+## Lists and data frames
 
-```{r, error = TRUE}
-double_it <- function(n) {
-  n %:% Numeric
-  n * 2
-}
-
-double_it(4)
-double_it("4")   # Error: Type error
-```
-
-Integers need the `L` suffix in R: `42` is a double, `42L` is an integer. Use `Numeric` to accept both.
-
-### 🔧 Type Modifiers
-
-#### 1️⃣ `Scalar()` — single-element values
-
-```{r, error = TRUE}
-single %:% Scalar(Numeric) %<-% 42
-single <- c(1, 2, 3)   # Error: length > 1
-```
-
-#### 🔒 `Readonly()` — immutable variables
-
-```{r, error = TRUE}
-PI %:% Readonly(Double) %<-% 3.14159
-PI <- 3.0   # Error: cannot reassign readonly variable
-```
-
-#### ❓ `Optional()` — nullable values
-
-```{r, error = TRUE}
-middle_name %:% Optional(String) %<-% NULL   # OK
-middle_name <- "Marie"                        # Also OK
-middle_name <- 123                            # Error: not string or null
-```
-
-#### 🚫 `NonNA()` — reject NA values
-
-Prevents any `NA` from entering a typed variable — a common source of silent bugs in data pipelines. The underlying type is validated first; `NonNA` adds an extra NA-free guarantee on top.
-
-```{r, error = TRUE}
-salary %:% NonNA(Numeric) %<-% c(1800, 2300, 4000)
-salary <- c(1800, NA, 4000)   # Error: value contains NA(s)
-```
-
-Composes freely with other modifiers:
-
-```{r, error = TRUE}
-clean_tag %:% NonNA(Scalar(String)) %<-% "admin"
-clean_tag <- NA_character_   # Error
-```
-
-#### 📐 `Between(min, max)` — closed-interval range
-
-Accepts numeric values within the closed interval `[min, max]`. Every element of a vector must satisfy the bounds. `NA` values are always rejected.
-
-```{r, error = TRUE}
-age   %:% Between(0, 150)   %<-% 30
-score %:% Between(0.0, 1.0) %<-% 0.95
-score <- 1.5    # Error: 1.5 is outside [0, 1]
-score <- NA     # Error: value contains NA(s)
-```
-
-#### 🔍 `Matches(pattern)` — regex-constrained strings
-
-Validates every element of a character vector against a Perl-compatible regex. The pattern is compiled eagerly at construction time, so typos in the regex are caught immediately. An empty `character(0)` passes vacuously; pair with `NonEmpty()` to also require at least one element.
-
-```{r, error = TRUE}
-email %:% Matches("^[^@]+@[^@]+\\.[^@]+$") %<-% "user@example.com"
-email <- "not-an-email"   # Error: does not match pattern
-
-hex_color %:% NonEmpty(Matches("^#[0-9A-Fa-f]{6}$")) %<-% c("#FF5733", "#1A2B3C")
-```
-
-#### 📭 `NonEmpty()` — reject empty vectors and lists
-
-Rejects zero-length vectors, strings, and lists. For data frames it checks `nrow > 0`. The base type is validated first, then the length is checked.
-
-```{r, error = TRUE}
-tags %:% NonEmpty(String) %<-% c("r", "types")
-tags <- character(0)   # Error: length > 0
-tags <- "r"            # OK — length 1 is fine
-```
-
-#### 📏 `MinLength()`, `MaxLength()` and `Unique()`
-
-Bound the number of elements (rows for data frames) or reject duplicates. Lengths are counted with `length()`, like `NonEmpty()` and `[n]`; to limit the number of characters in a string, use `Matches()` or `Refine()`.
-
-```{r, error = TRUE}
-top3 %:% MaxLength(Numeric, 3) %<-% c(9, 8, 7)
-top3 <- c(9, 8, 7, 6)   # Error: more than 3 elements
-
-ids %:% Unique(Integer) %<-% c(1L, 2L, 3L)
-ids <- c(1L, 2L, 2L)    # Error: duplicated value
-```
-
-#### ✅ `Refine()` — custom rules on top of a type
-
-The base type is checked first, then your predicate runs, and its message is used when it fails.
-
-```{r, error = TRUE}
-Password <- Refine(
-  Scalar(String),
-  function(x) nchar(x) >= 8,
-  message = "must be at least 8 characters"
-)
-
-pw %:% Password %<-% "correct horse battery"
-pw <- "short"   # Error: must be at least 8 characters
-```
-
-#### 🧮 `Check()` — rules across fields
-
-`Refine()` reports one problem about the whole value. `Check()` lets a rule report any number of problems, each at the field it is about:
-
-```{r}
-Booking <- Check(
-  create_list_type(list(start = Date, end = Date, adults = Integer, kids = Integer)),
-  function(x, ctx) {
-    if (x$end < x$start) ctx$issue("must be after start", path = "end")
-    if (x$adults == 0L && x$kids > 0L) ctx$issue("children need an adult", path = "kids")
-  }
-)
-
-res <- safe_parse(
-  list(start = as.Date("2024-05-10"), end = as.Date("2024-05-01"), adults = 0L, kids = 2L),
-  Booking
-)
-res$issues[, c("path", "message")]
-```
-
-#### 🪄 `Default()` and `Coerce()` — transform values
-
-`Default(type, value)` replaces `NULL` (or a missing list field) with a default. `Coerce(type)` converts values with the matching `as.*()` function before checking them, and reports values that cannot be converted instead of silently producing `NA`. A typed variable stores the transformed value.
-
-```{r, error = TRUE}
-retries %:% Default(Integer, 3L) %<-% NULL
-retries
-
-age %:% Coerce(Numeric) %<-% "42"
-age             # now a number
-age <- "forty"  # Error: cannot convert
-
-when %:% Coerce(Date) %<-% "2024-05-01"
-class(when)
-```
-
-#### 🔁 `Transform()` and `Pipe()` — cleaning steps inside the type
-
-`Transform(type, fn)` checks a value, then converts it with `fn`. Unlike `Coerce()`, it always runs. `Pipe()` chains types, passing each parsed value to the next:
-
-```{r, error = TRUE}
-Email <- Transform(Scalar(String), function(x) tolower(trimws(x)))
-parse_as("  Ada@Example.COM ", Email)
-
-Share <- Pipe(Coerce(Numeric), Transform(Numeric, function(x) x / 100), Between(0, 1))
-parse_as("42", Share)
-parse_as("420", Share)   # Error: outside [0, 1]
-```
-
-#### 🕳️ `Nullable()` — present, but possibly `NULL`
-
-`Optional()` fields may be left out of a list entirely. `Nullable()` fields must be present but may hold `NULL`.
-
-```{r, error = TRUE}
-Profile <- create_list_type(list(
-  name     = String,
-  nickname = Optional(String),  # may be missing
-  bio      = Nullable(String)   # must be present, may be NULL
-))
-
-profile %:% Profile %<-% list(name = "Ann", bio = NULL)
-profile <- list(name = "Ann")   # Error: 'bio' is missing
-```
-
-### 🔀 Union Types
-
-Accept more than one type with `|`:
-
-```{r, error = TRUE}
-id %:% (String | Numeric) %<-% "user123"
-id <- 456   # Also OK
-id <- TRUE  # Error: not string or numeric
-```
-
-### 🏷️ Enum Types
-
-Restrict a value to an explicit set of allowed values with `Enum()`:
-
-```{r, error = TRUE}
-status %:% Enum("draft", "published", "archived") %<-% "draft"
-status <- "published"   # OK
-status <- "deleted"     # Error: not one of the allowed enum values
-
-priority %:% Enum(1, 2, 3) %<-% 2
-priority <- 3            # OK
-priority <- 5            # Error
-```
-
-### 🔒 Literal Types
-
-Use `Literal()` when the value itself is part of the type:
-
-```{r, error = TRUE}
-direction %:% Literal("left", "right") %<-% "left"
-direction <- "right"                 # OK
-direction <- c("left", "right")    # Error: Literal only accepts scalar values
-
-status_code %:% Literal(200, 404) %<-% 200
-status_code <- 404                    # OK
-status_code <- 200L                   # Error: 200L is an integer, not the double literal 200
-```
-
-### 📏 Size-constrained Vectors
-
-Append `[n]` to any type to require an exact vector length:
-
-```{r, error = TRUE}
-coords %:% Numeric[3] %<-% c(1, 2, 3)
-coords <- c(4, 5, 6)   # OK — same length
-coords <- c(1, 2)      # Error: wrong length
-```
-
-### 📋 Structured List Types
-
-Define object-like schemas with `create_list_type()`:
-
-```{r, error = TRUE}
-Person <- create_list_type(list(
-  name  = String,
-  age   = Numeric,
-  email = Optional(String)   # nullable field
-))
-
-person %:% Person %<-% list(name = "Alice", age = 30, email = "alice@example.com")
-
-person <- list(name = "Bob")   # Error: missing required field 'age'
-```
-
-By default, fields that are not part of the schema are rejected. Use `extra = "allow"` to accept them unchecked or `extra = "drop"` to remove them:
-
-```{r}
-Loose <- create_list_type(list(name = String), extra = "drop")
-parse_as(list(name = "Alice", internal_id = 99), Loose)
-```
-
-Use `extend()` when a new schema should reuse an existing list type instead of redefining every field:
-
-```{r, error = TRUE}
-Employee <- extend(Person, list(
-  role       = String,
-  department = Optional(String)
-))
-
-employee %:% Employee %<-% list(
-  name = "Alice",
-  age = 30,
-  role = "Engineer"
-)
-
-employee <- list(
-  name = "Alice",
-  age = 30,
-  role = "Engineer",
-  department = "Platform"
-)
-```
-
-If `extra` reuses a field name from the base type, the new field definition overrides the old one and `extend()` emits a warning so the change is explicit.
-
-### 🧰 Object Utilities
-
-Derive new schemas from existing ones. They work on both list and data frame types:
-
-| Helper | What it does |
-|--------|--------------|
-| `Pick(type, ...)` | keep only some fields |
-| `Omit(type, ...)` | drop some fields |
-| `Partial(type)` | make every field optional |
-| `Required(type)` | make every field required |
-| `KeyOf(type)` | an `Enum()` of the field names |
-| `A & B` | merge the fields of two schemas |
+Describe the shape of your data once. Errors list every problem with its location, and suggest a fix for a typo:
 
 ```{r, error = TRUE}
 User <- create_list_type(list(
-  id    = Integer,
   name  = String,
-  email = Optional(String)
+  email = Optional(String),
+  role  = Enum("admin", "editor", "viewer")
 ))
 
-UserPatch <- Partial(Omit(User, "id"))
-patch %:% UserPatch %<-% list(email = "new@example.com")
-
-Timestamps <- create_list_type(list(created = Date))
-StoredUser <- User & Timestamps
-StoredUser
-
-sort_by %:% KeyOf(User) %<-% "name"
-sort_by <- "password"   # Error: not a field of User
+user %:% User %<-% list(name = "Ada", role = "admin")
+user <- list(name = 1, role = "admn")
 ```
 
-### 🗄️ Data Frame Schemas
+`create_dataframe_type()` does the same for the columns of a data frame, and `ListOf(User)` for a list of users.
 
-Validate column names and types with `create_dataframe_type()`:
+## Typed functions
 
 ```{r, error = TRUE}
-UserTable <- create_dataframe_type(list(
-  id       = Integer,
-  username = String,
-  active   = Bool
-))
-
-users %:% UserTable %<-% data.frame(
-  id       = 1:2,
-  username = c("alice", "bob"),
-  active   = c(TRUE, FALSE)
-)
-
-# Wrong column type fails immediately
-users <- data.frame(
-  id       = c("1", "2"),   # Error: id must be integer
-  username = c("alice", "bob"),
-  active   = c(TRUE, FALSE)
-)
-```
-
-### 📦 Homogeneous Lists with `ListOf()`
-
-Validate every element of a list against the same type:
-
-```{r, error = TRUE}
-TodoItem <- create_list_type(list(
-  id        = Numeric,
-  title     = String,
-  completed = Bool
-))
-
-TodoList <- ListOf(TodoItem)
-
-todos %:% TodoList %<-% list(
-  list(id = 1, title = "Buy milk",  completed = FALSE),
-  list(id = 2, title = "Read book", completed = TRUE)
-)
-
-todos <- list(
-  list(id = 1, title = "Buy milk", completed = FALSE),
-  list(wrong = "shape")   # Error: element does not match TodoItem
-)
-```
-
-### 🧬 More Type Shapes
-
-#### `Tuple()` — fixed positions
-
-```{r, error = TRUE}
-Point <- Tuple(Numeric, Numeric)
-p %:% Point %<-% list(1.5, 2)
-p <- list(1.5, "2")   # Error at [[2]]
-```
-
-#### `Record()` — named collections with any keys
-
-```{r, error = TRUE}
-scores %:% Record(String, Numeric) %<-% list(alice = 90, bob = 85)
-
-Flags <- Record(Enum("debug", "verbose"), Bool)
-flags %:% Flags %<-% list(debug = TRUE)
-flags <- list(debug = TRUE, color = FALSE)   # Error: invalid key
-```
-
-#### `DiscriminatedUnion()` — tagged unions
-
-The discriminator picks which member to check, so errors point at the right field instead of "nothing in the union matched":
-
-```{r, error = TRUE}
-Circle <- create_list_type(list(radius = Numeric))
-Square <- create_list_type(list(side = Numeric))
-Shape  <- DiscriminatedUnion("kind", circle = Circle, square = Square)
-
-shape %:% Shape %<-% list(kind = "circle", radius = 2)
-shape <- list(kind = "square", radius = 3)   # Error: 'side' is missing
-```
-
-#### `Lazy()` — recursive types
-
-```{r, error = TRUE}
-Tree <- create_list_type(list(
-  value    = Numeric,
-  children = ListOf(Lazy(function() Tree, name = "Tree"))
-))
-
-tree %:% Tree %<-% list(value = 1, children = list(
-  list(value = 2, children = list())
-))
-```
-
-#### `Brand()` — nominal types
-
-Two IDs that are both strings can still be told apart. `brand()` checks a value and attaches the brand:
-
-```{r, error = TRUE}
-UserId  <- Brand(Scalar(String), "UserId")
-OrderId <- Brand(Scalar(String), "OrderId")
-
-current_user %:% UserId %<-% brand("u-123", UserId)
-current_user <- brand("o-789", OrderId)   # Error: wrong brand
-current_user <- "u-456"                   # Error: not branded
-```
-
-#### `HasMethods()` — anything with the right methods
-
-`InstanceOf("lm")` only accepts linear models. `HasMethods("predict")` accepts any object that `predict()` works on:
-
-```{r, error = TRUE}
-Model <- HasMethods("predict", "residuals")
-
-model %:% Model %<-% lm(mpg ~ wt, data = mtcars)
-model <- glm(am ~ wt, data = mtcars, family = binomial)
-model <- list()   # Error: no predict() or residuals() method
-```
-
-#### `FunctionOf()` — function signatures
-
-The function is wrapped with `typed_function()`, so every later call is checked too:
-
-```{r, error = TRUE}
-Formatter <- FunctionOf(list(x = Numeric), .return = String)
-
-fmt %:% Formatter %<-% function(x) format(x, nsmall = 2)
-fmt(3)
-fmt("a")                    # Error: argument x
-fmt <- function(y) y        # Error: no parameter named x
-```
-
-### 🎯 Exhaustive matching with `match_type()`
-
-`match_type()` builds a function that checks a value and calls the handler for its case. Cases are the tags of a `DiscriminatedUnion()`, the values of an `Enum()` or `Literal()`, the levels of a `Factor()`, or the members of a union. Handlers are checked when the matcher is created, so a forgotten case fails right away, not on the rare call that reaches it:
-
-```{r, error = TRUE}
-area <- match_type(Shape,
-  circle = function(s) pi * s$radius^2,
-  square = function(s) s$side^2
-)
-area(list(kind = "square", side = 3))
-
-match_type(Shape, circle = function(s) pi * s$radius^2)   # Error: no handler for 'square'
-
-label <- match_type(Enum("active", "paused", "closed"),
-  active = function(x) "Running",
-  .default = function(x) "Not running"
-)
-label("paused")
-```
-
-### 🧬 Generic Types
-
-Generic types need no special syntax: write a function that takes types and returns a type.
-
-```{r}
-Paginated <- function(T) {
-  create_list_type(list(items = ListOf(T), total = Scalar(Integer)))
-}
-
-page %:% Paginated(User) %<-% list(
-  items = list(list(id = 1L, name = "Ann")),
-  total = 1L
-)
-```
-
-### 🛠️ Custom Types
-
-Use `create_type()` to define your own validator with any predicate function:
-
-```{r, error = TRUE}
-Even <- create_type("even", function(x) is.numeric(x) && all(x %% 2 == 0))
-
-value %:% Even %<-% 4
-value <- 3   # Error
-```
-
-Use `Literal()` for exact scalar values, `Enum()` for membership in a finite set that may also allow vectors of allowed values, and `create_type()` when the rule is more general than membership in a predefined list.
-
-## 🔤 Typed Functions
-
-Use `typed_function()` to wrap any function with runtime type checks on its parameters and, optionally, its return value — a typed function signature for R:
-
-```{r, error = TRUE}
-# Basic typed function — checks params and return type
-add <- typed_function(
-  function(x, y) x + y,
-  params  = list(x = Numeric, y = Numeric),
+area <- typed_function(
+  function(width, height) width * height,
+  params  = list(width = Positive, height = Positive),
   .return = Numeric
 )
 
-add(1, 2)     # Returns 3
-add("a", 2)   # Error: Type error in 'x'
+area(3, 4)
+area(3, "4")
 ```
 
-```{r, error = TRUE}
-Num_not_inf <- create_type(
-  name = "Num_not_inf", 
-  checker = function(x) {
-    is.numeric(x) && !is.infinite(x)
-  }
-)
+## Validating data
 
-
-divide <- function(a, b) {
-  return(a / b)
-}
-
-divide_safe <- typed_function(
-  fn = divide, 
-  params = list(
-    a = Num_not_inf, 
-    b = Num_not_inf
-  ), 
-  .return = Num_not_inf
-)
-
-
-divide_safe(10, 2) # works normally
-divide_safe(10, 0) # fails as 10/0 returns Inf
-```
-
-```{r, error = TRUE}
-# Optional parameter
-greet <- typed_function(
-  function(name, title = NULL) {
-    if (is.null(title)) paste("Hello,", name)
-    else paste("Hello,", title, name)
-  },
-  params = list(name = String, title = Optional(String))
-)
-
-greet("Alice")                   # "Hello, Alice"
-greet("Alice", title = "Dr.")    # "Hello, Dr. Alice"
-greet("Alice", title = 42)       # Error: Type error in 'title'
-```
-
-```{r, error = TRUE}
-# Union type in params
-describe <- typed_function(
-  function(id) paste("ID:", id),
-  params  = list(id = String | Numeric),
-  .return = String
-)
-
-describe("abc")   # "ID: abc"
-describe(123)     # "ID: 123"
-describe(TRUE)    # Error: Type error in 'id'
-```
-
-You can also define an object to expect as a return value:
-
-```{r, error = TRUE}
-Person <- create_list_type(
-  type_spec = list(
-    name = String, 
-    age = Numeric
-  )
-)
-
-get_person_info_as_list <- function(name, age) {
-  return(list(
-    name = name, 
-    age = age
-  ))
-}
-
-get_person_info_as_message <- function(name, age) {
-  return(
-    paste("Hi my name is ", name, " I'm ", age, " years old")
-  )
-}
-
-get_person_info_as_list_safe <- typed_function(
-  fn = get_person_info_as_list, 
-  params = list(name = String, age = Numeric), 
-  .return = Person
-)
-
-get_person_info_as_list_safe(name = "Omar", age = 30) # works fine
-
-get_person_info_as_message_safe <- typed_function(
-  fn = get_person_info_as_message, 
-  params = list(name = String, age = Numeric), 
-  .return = Person
-)
-
-# Should fail as the function does not return a Person list anymore
-get_person_info_as_message_safe(name = "Omar", age = 30) 
-
-```
-
-## 🌍 Function usage
-
-```{r, error = TRUE}
-# Catch bad payroll data early instead of getting silent NAs
-calculate_mean_payroll <- function(salaries) {
-  salaries %:% Numeric %<-% salaries
-  mean(salaries)
-}
-
-calculate_mean_payroll(c(1800, 2300, 4000))   # Works fine
-
-calculate_mean_payroll(c(1800, "2300", 4000)) # Error: type mismatch
-```
-
-## 🧪 Validating Data
-
-Typed variables are one way to use a type; you can also check values directly:
-
-| Function | Returns |
-|----------|---------|
-| `is_type(value, type)` | `TRUE` or `FALSE` |
-| `check_type(value, type)` | `TRUE`, or throws |
-| `parse_as(value, type)` | the parsed value, or throws |
-| `safe_parse(value, type)` | a result with `success`, `data` and `issues` |
-
-Errors report **every** problem, each with its location:
-
-```{r, error = TRUE}
-raw_todos <- list(
-  list(id = 1, title = "Buy milk", completed = FALSE),
-  list(id = "2", title = 3)
-)
-
-parse_as(raw_todos, ListOf(TodoItem), context = "todos")
-
-result <- safe_parse(raw_todos, ListOf(TodoItem))
-result$success
-result$issues
-```
-
-The error is a condition of class `sicher_type_error` with the same issues in `e$issues`, so it can be handled with `tryCatch(..., sicher_type_error = function(e) ...)`.
-
-Misspelled field names, enum values and union tags come with a suggestion:
-
-```{r, error = TRUE}
-Person <- create_list_type(list(name = String, status = Enum("active", "inactive")))
-check_type(list(nmae = "Ada", status = "actve"), Person)
-```
-
-### 🧾 Error reports for forms and APIs
-
-`field_errors()` groups messages by field, ready to show next to Shiny inputs. `problem_json()` builds an RFC 9457 "problem details" body for a `400` or `422` response, with a JSON Pointer to each bad value:
+For data you receive, such as JSON, a form or an API response, check the value without a typed variable:
 
 ```{r}
-Signup <- create_list_type(list(email = Matches("@"), age = Scalar(Between(18, 120))))
-res <- safe_parse(list(email = "nope", age = 12), Signup)
-
-field_errors(res)
-str(problem_json(res, status = 422))
+res <- safe_parse(list(name = "Ada", email = 42, role = "owner"), User)
+res$issues[, c("path", "message")]
 ```
 
-### 🌐 JSON
+`is_type()`, `check_type()`, `parse_as()` and `validate_json()` do the same with other results.
 
-`validate_json()` parses JSON with jsonlite and checks it in one step, which is handy for plumber request bodies. `to_json_schema()` exports a type as JSON Schema:
+## Learn more
 
-```{r, error = TRUE}
-Order <- create_list_type(list(
-  id    = Scalar(Integer),
-  items = ListOf(create_list_type(list(sku = Scalar(String), qty = Scalar(Whole))))
-))
+The [website](https://feddelegrand7.github.io/sicher/) explains the rest:
 
-validate_json('{"id": 7, "items": [{"sku": "A1", "qty": 2}]}', Order)
-validate_json('{"id": "7", "items": [{"sku": "A1"}]}', Order)
+- [Types and modifiers](https://feddelegrand7.github.io/sicher/guide/types.html): every built-in type and rule
+- [Lists and data frames](https://feddelegrand7.github.io/sicher/guide/lists-and-data-frames.html): nested types, `extend()`, `Pick()`, `Partial()`…
+- [Validating data](https://feddelegrand7.github.io/sicher/guide/validation.html): clear errors, defaults and conversions
+- [JSON and APIs](https://feddelegrand7.github.io/sicher/guide/json-and-apis.html): JSON, JSON Schema, API errors and settings
+- [Reference](https://feddelegrand7.github.io/sicher/api.html): every function on one page
 
-cat(to_json_schema(Order, json = TRUE))
-```
+To turn the checks into warnings, or off, set `options(sicher.mode = "warn")` or `"off"`.
 
-### 🔎 Inspecting typed variables
+## In your editor
 
-```{r, error = TRUE}
-age %:% Numeric %<-% 30
-type_of(age)
-
-backup_age %:% type_of(age) %<-% 31   # reuse a variable's type
-
-untype(age)   # back to a regular variable
-age <- "no longer checked"
-```
-
-## 🔍 Type inference
-
-You can automatically infer the type for an R object using `infer_type()`:
-
-```{r}
-# Primitives
-infer_type(42L)                # Integer
-infer_type(3.14)               # Double
-infer_type("abc")              # String
-infer_type(TRUE)               # Bool
-infer_type(NULL)               # Null
-infer_type(function(x) x + 1)  # Function
-
-# Default mode infers types, not observed lengths
-infer_type(c(1L, 2L, 3L))      # Integer
-infer_type(c(1, 2, 3))         # Double
-infer_type(c("a", "b"))        # String
-infer_type(c(TRUE, FALSE))     # Bool
-
-# Named and unnamed lists
-infer_type(list(a = 1L, b = "x")) # create_list_type(list(a = Integer, b = String))
-infer_type(list(1L, 2L, 3L))   # ListOf(Integer)
-infer_type(list(1L, "a"))      # List
-infer_type(list(a = NULL, b = 1)) # create_list_type(list(a = Optional(Any), b = Double))
-
-# Data frames
-infer_type(data.frame(x = 1:3, y = c("a", "b", "c"), stringsAsFactors = FALSE))
-# create_dataframe_type(list(x = Integer, y = String))
-
-# Use strict = TRUE to also infer Scalar() and [n] size constraints
-infer_type(42L, strict = TRUE)           # Scalar(Integer)
-infer_type(c("a", "b"), strict = TRUE) # String[2]
-infer_type(data.frame(x = 1:3), strict = TRUE)
-```
-
-## Global Options
-
-The behavior of **sicher** can be controlled globally using R’s `options()` mechanism. These options allow you to switch between strict type enforcement and a fully disabled mode depending on your use case.
-
-### `sicher.mode`
-
-Controls how typed variables (`%:%` and `%<-%`) and typed functions (`typed_function()`) behave.
-
-#### Values
-
--   **`"on"`** *(default)*\
-    Enables full runtime type enforcement.
-    -   Typed variables are implemented as active bindings\
-    -   All assignments are validated against their declared type\
-    -   Type violations result in immediate errors
--   **`"warn"`**\
-    Reports type violations as warnings instead of errors and keeps the assigned value. Useful when adding sicher to existing code: you see every violation without breaking anything. Applies to typed variables and typed functions (`Readonly()` is still enforced).
--   **`"off"`**\
-    Disables the type system entirely (`Readonly()` is still enforced on variables declared before the option was set).
-    -   Typed annotations are ignored\
-    -   Assignments behave like standard R assignments (`<-`)\
-    -   Typed functions call the original function without checking arguments or the return value\
-    -   No validation is performed\
-    -   No active bindings are created
-
-### How to set options
-
-You can configure the mode globally, for example, disabling strict type checking with:
-
-```{r, eval=FALSE}
-options(sicher.mode = "off")
-```
-
-Or enable strict typing with:
-
-```{r, eval=FALSE}
-options(sicher.mode = "on") # this is the default
-```
-
-### When to use each mode
-
--   **`"on"`** *(default)* **(strict mode)** Use in situations where correctness and safety are important:
-    -   Package development
-    -   Data validation pipelines
-    -   Production systems where type guarantees are desired
-    -   APIs or functions expecting structured inputs In this mode, sicher actively enforces types at runtime and prevents invalid assignments.
--   **`"off"`** **(disabled mode)** Use when you want to bypass the type system entirely:
-    -   Performance-sensitive code where validation overhead is not desired
-    -   Debugging or testing environments where strict typing is temporarily unnecessary
-    -   Running code in environments where active bindings may interfere with other tools or workflows
-    -   Interoperability with code that assumes standard R assignment semantics In this mode, typed annotations are effectively ignored, and variables behave like regular R objects.
-
-### Example
-
-```{r}
-options(sicher.mode = "warn")
-my_var_w %:% Numeric %<-% "10"   # warns, but assigns
-options(sicher.mode = "on")
-```
-
-```{r, error=TRUE}
-my_var_x %:% Numeric %<-% 10   # validated and bound with type enforcement
-
-my_var_x <- "string" # trigger an error
-```
-
-```{r}
-options(sicher.mode = "off")
-my_var_y %:% Numeric %<-% 10 
-my_var_y <- "string" # nothing happens
-```
-
-It can also be temporarily scoped:
-
-```{r}
-withr::with_options(
-  list(sicher.mode = "off"),
-  {
-    my_var_y %:% Numeric %<-% 10
-    my_var_y <- "string"
-  }
-)
-```
-
-```{r, echo=FALSE}
-options(sicher.mode = "on")
-```
-
-## 📚 Learn More
-
-Full documentation and worked examples are available at the [package website](https://feddelegrand7.github.io/sicher/).
+The [sicher extension for VS Code](https://marketplace.visualstudio.com/items?itemName=feddelegrand7.sicher-vscode) checks your code as you type: it underlines wrong values, shows types on hover and completes fields.
 
 ## Code of Conduct
 

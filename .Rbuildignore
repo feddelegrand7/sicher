@@ -5,9 +5,7 @@
 ^_quarto\.yml$
 ^api\.qmd$
 ^docs$
-^features\.qmd$
 ^index\.qmd$
-^styles\.css$
 ^\.quarto$
 ^cran-comments\.md$
 ^CRAN-SUBMISSION$
@@ -15,3 +13,10 @@
 ^\.github$
 ^_extensions$
 ^playground\.qmd$
+^get-started\.qmd$
+^guide$
+^images$
+^theme\.scss$
+^theme-dark\.scss$
+^_sicher\.scss$
+^_freeze$

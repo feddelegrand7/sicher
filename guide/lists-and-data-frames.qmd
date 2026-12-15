@@ -1,0 +1,145 @@
+---
+title: "Lists and data frames"
+subtitle: "Describe the shape of your data once, then reuse it."
+---
+
+```{r}
+#| include: false
+library(sicher)
+```
+
+## List types
+
+`create_list_type()` takes a named list of field types:
+
+```{r}
+#| error: true
+User <- create_list_type(list(
+  id    = Scalar(Integer),
+  name  = String,
+  email = Optional(String),       # may be left out
+  role  = Enum("admin", "viewer")
+))
+
+user %:% User %<-% list(id = 1L, name = "Ada", role = "admin")
+```
+
+Changing one field is checked too, at that field:
+
+```{r}
+#| error: true
+user$name <- "Ada Lovelace"
+user$role <- "owner"
+user$age  <- 36
+```
+
+Errors report every problem at once, and suggest a fix for a misspelled name:
+
+```{r}
+#| error: true
+user <- list(id = "1", nmae = "Ada", role = "admin")
+```
+
+### Fields that are not in the type
+
+By default an unknown field is an error. `extra = "drop"` removes unknown fields, and `extra = "allow"` keeps them without checking:
+
+```{r}
+Loose <- create_list_type(list(name = String), extra = "drop")
+parse_as(list(name = "Ada", internal_id = 99), Loose)
+```
+
+## Lists of items
+
+`ListOf()` checks every element of a list against one type. Errors give the position:
+
+```{r}
+#| error: true
+Task <- create_list_type(list(title = String, done = Bool))
+
+tasks %:% ListOf(Task) %<-% list(
+  list(title = "Write docs", done = TRUE),
+  list(title = "Ship it",    done = "no")
+)
+```
+
+Types nest as deep as you need:
+
+```{r}
+Project <- create_list_type(list(
+  name  = String,
+  owner = User,
+  tasks = ListOf(Task)
+))
+```
+
+## Data frame types
+
+`create_dataframe_type()` checks column names and types. Errors say which rows failed:
+
+```{r}
+#| error: true
+Measurements <- create_dataframe_type(list(
+  site  = String,
+  temp  = Numeric,
+  valid = Bool
+))
+
+m %:% Measurements %<-% data.frame(
+  site  = c("A", "B"),
+  temp  = c(21.5, 19),
+  valid = c(TRUE, TRUE)
+)
+
+check_type(data.frame(site = "C", temp = "hot", valid = TRUE), Measurements)
+```
+
+Column types can use any modifier, so `NonNA(String)` or `Between(0, 100)` check each value of the column.
+
+## Reusing types
+
+`extend()` adds fields to a list or data frame type:
+
+```{r}
+Employee <- extend(User, list(team = String))
+```
+
+Other helpers derive a new type from an existing one:
+
+| Helper | Gives |
+|----|----|
+| `Pick(T, "a", "b")` | only these fields |
+| `Omit(T, "a")` | every field but these |
+| `Partial(T)` | every field optional |
+| `Required(T)` | every field required |
+| `A & B` | the fields of both types |
+| `KeyOf(T)` | an `Enum()` of the field names |
+
+A type for updates, where any field but `id` may be sent:
+
+```{r}
+#| error: true
+UserUpdate <- Partial(Omit(User, "id"))
+
+update %:% UserUpdate %<-% list(email = "ada@example.com")
+update <- list(id = 2L)
+```
+
+## Generic types
+
+A function that takes a type and returns a type works as a generic type:
+
+```{r}
+Page <- function(Item) {
+  create_list_type(list(items = ListOf(Item), total = Scalar(Integer)))
+}
+
+users_page %:% Page(User) %<-% list(
+  items = list(list(id = 1L, name = "Ada", role = "admin")),
+  total = 1L
+)
+```
+
+## Next
+
+More shapes, such as tuples, records, tagged unions and recursive types, are in [More type shapes](more-types.qmd).
